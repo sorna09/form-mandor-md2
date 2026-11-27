@@ -598,6 +598,28 @@
   initForm();
   updateBanner();
   processQueue();
+
+  async function sendSingleItem(item) {
+  const response = await fetch(GAS_WEB_APP_URL, {
+    method: 'POST',
+    redirect: 'follow',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({
+      formType: item.formType,
+      payload: item.payload
+    })
+  });
+
+  const rawText = await response.text();
+  let parsed = null;
+  try {
+    parsed = JSON.parse(rawText);
+  } catch (e) {
+    parsed = null;
+  }
+
+  return Boolean(parsed && parsed.success);
+}
 </script>
 </body>
 </html>
