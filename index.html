@@ -156,7 +156,7 @@
   <div class="header">
     <div class="badge-dept">RESEARCH AND DEVELOPMENT DEPARTMENT</div>
     <h1>PT. GREAT GIANT PINEAPPLE</h1>
-    <p>Aplikasi Input Lapangan Mandor (Mode Offline & Auto-Sync)</p>
+    <p>Aplikasi Input Lapangan Mandor (Mode Offline &amp; Auto-Sync)</p>
   </div>
 
   <div id="netStatusBar" class="status-bar status-online">
@@ -196,10 +196,7 @@
 </div>
 
 <script>
-  // =========================================================================
-  // GANTI URL DI BAWAH INI DENGAN URL WEB APP GOOGLE APPS SCRIPT (/exec) ANDA
-  // =========================================================================
-  const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxyPSwtgvAMo2tuN9s01zkJR040zqo0WtzdwOypLGFzTGrtBWtNY9cZ7goVgmykPI7_/exec';
+  const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzPo8bbslq4Hd1QDjomCtUEw8oLBA77krEAo_ei3UbIBzAC8rfvs_WH0vqwG3oon64ldw/exec';
 
   const QUEUE_KEY = 'ggp_md2_antrean_json_v1';
   const DRAFT_DIST_KEY = 'ggp_md2_draft_distribusi_v1';
@@ -214,7 +211,8 @@
 
   function getQueue() {
     try {
-      return JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]');
+      const parsed = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]');
+      return Array.isArray(parsed) ? parsed : [];
     } catch (e) {
       return [];
     }
@@ -224,11 +222,46 @@
     localStorage.setItem(QUEUE_KEY, JSON.stringify(list));
   }
 
+  function hasMeaningfulDraft(storageKey) {
+    const raw = localStorage.getItem(storageKey);
+    if (!raw) return false;
+
+    try {
+      const draft = JSON.parse(raw);
+      if (!draft || typeof draft !== 'object') {
+        localStorage.removeItem(storageKey);
+        return false;
+      }
+
+      const hasMeta =
+        String(draft.percobaan || '').trim() !== '' ||
+        String(draft.lokasi || '').trim() !== '' ||
+        String(draft.umurTanaman || '').trim() !== '';
+
+      const rows = Array.isArray(draft.rows) ? draft.rows : [];
+      const hasRowValue = rows.some(r => {
+        if (!r || typeof r !== 'object') return false;
+        return Object.entries(r).some(([key, val]) => {
+          if (key === 'no') return false;
+          if (typeof val === 'boolean') return val;
+          return String(val || '').trim() !== '';
+        });
+      });
+
+      if (!hasMeta && !hasRowValue) {
+        localStorage.removeItem(storageKey);
+        return false;
+      }
+      return true;
+    } catch (e) {
+      localStorage.removeItem(storageKey);
+      return false;
+    }
+  }
+
   function checkDraftBadges() {
-    const d1 = localStorage.getItem(DRAFT_DIST_KEY);
-    const d2 = localStorage.getItem(DRAFT_DEST_KEY);
-    document.getElementById('tagDraftDist').classList.toggle('hidden', !d1);
-    document.getElementById('tagDraftDest').classList.toggle('hidden', !d2);
+    document.getElementById('tagDraftDist').classList.toggle('hidden', !hasMeaningfulDraft(DRAFT_DIST_KEY));
+    document.getElementById('tagDraftDest').classList.toggle('hidden', !hasMeaningfulDraft(DRAFT_DEST_KEY));
   }
 
   function renderStatusAndQueue() {
@@ -238,13 +271,15 @@
     const badge = document.getElementById('queueBadge');
     const sec = document.getElementById('queueSection');
     const listEl = document.getElementById('queueList');
+    const btnSync = document.getElementById('btnManualSync');
 
     badge.textContent = 'Antrean: ' + queue.length;
     document.getElementById('queueCountText').textContent = queue.length;
+    btnSync.disabled = isSyncing || !navigator.onLine || queue.length === 0;
 
     if (isSyncing) {
       bar.className = 'status-bar status-syncing';
-      txt.textContent = 'Sedang mengirim data antrean ke server...';
+      txt.textContent = 'Sinyal kuat — Sedang mengirim data antrean ke server...';
     } else if (!navigator.onLine) {
       bar.className = 'status-bar status-offline';
       txt.textContent = queue.length > 0
@@ -253,7 +288,7 @@
     } else {
       bar.className = 'status-bar status-online';
       txt.textContent = queue.length > 0
-        ? 'Sinyal tersedia — Bersiap mengirim ' + queue.length + ' data...'
+        ? 'Sinyal kuat — Siap mengirim ' + queue.length + ' data antrean'
         : 'Sinyal Online — Semua data sudah terkirim';
     }
 
@@ -268,7 +303,7 @@
         const tgl = (item.payload && item.payload.tglPengamatan) || '-';
         return `<div class="queue-item">
           <span><strong>${idx + 1}. ${label}</strong> — Lokasi: ${lok} (${tgl})</span>
-          <span>Menunggu sinyal</span>
+          <span>${navigator.onLine ? 'Siap kirim' : 'Menunggu sinyal'}</span>
         </div>`;
       }).join('');
     }
@@ -281,23 +316,32 @@
 
     isSyncing = true;
     renderStatusAndQueue();
+    let sentCount = 0;
 
     while (queue.length > 0 && navigator.onLine) {
       const currentItem = queue[0];
       try {
         const response = await fetch(GAS_WEB_APP_URL, {
           method: 'POST',
+          redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             formType: currentItem.formType,
             payload: currentItem.payload
           })
         });
-        const resJson = await response.json();
+        const rawText = await response.text();
+        let resJson = null;
+        try {
+          resJson = JSON.parse(rawText);
+        } catch (e) {
+          resJson = null;
+        }
+
         if (resJson && resJson.success) {
-          // Hapus item pertama dari JSON antrean setelah sukses masuk ke Google Sheets
           queue.shift();
           saveQueue(queue);
+          sentCount++;
           renderStatusAndQueue();
         } else {
           break;
@@ -309,6 +353,10 @@
 
     isSyncing = false;
     renderStatusAndQueue();
+
+    if (sentCount > 0) {
+      alert('Berhasil dikirim karena sinyal kuat (' + sentCount + ' data masuk ke server).');
+    }
   }
 
   window.addEventListener('online', () => {
