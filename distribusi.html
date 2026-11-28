@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#15803d">
-  <title>Pengamatan Destructive Generative (Panen) - PT. GGP</title>
+  <title>Form Distribusi Buah MD2 - PT. GGP</title>
   <link rel="manifest" href="manifest.json">
   <style>
     :root {
@@ -83,7 +83,7 @@
     .banner-syncing { background: #dbeafe; color: #1e40af; }
 
     .toast-box {
-      max-width: 1380px;
+      max-width: 1280px;
       margin: 12px auto 0;
       padding: 11px 16px;
       border-radius: 12px;
@@ -98,7 +98,7 @@
 
     .paper-sheet {
       background: #fff;
-      max-width: 1380px;
+      max-width: 1280px;
       margin: 14px auto 36px;
       padding: 20px;
       border-radius: 16px;
@@ -117,7 +117,7 @@
       font-size: 13px;
     }
     .meta-row { display: flex; align-items: center; gap: 6px; }
-    .meta-row strong { min-width: 115px; }
+    .meta-row strong { min-width: 135px; }
     .meta-input {
       flex: 1;
       border: none;
@@ -138,54 +138,65 @@
       width: max-content;
       min-width: 100%;
       border-collapse: collapse;
-      font-size: 12.5px;
+      font-size: 13px;
     }
     .form-grid th, .form-grid td {
       border: 1px solid #0f172a;
       text-align: center;
       padding: 3px 4px;
-      height: 33px;
+      height: 34px;
       white-space: nowrap;
     }
     .form-grid th {
       background: #e2e8f0;
       font-weight: 700;
       color: #0f172a;
-      padding: 4px 7px;
+      padding: 5px 7px;
     }
     .bg-no { background: #f8fafc; font-weight: 700; }
 
     .cell-input {
-      min-width: 64px;
-      width: 64px;
-      max-width: 165px;
-      height: 27px;
+      min-width: 68px;
+      width: 68px;
+      max-width: 170px;
+      height: 28px;
       border: none;
       text-align: center;
-      font-size: 13px;
+      font-size: 13.5px;
       background: transparent;
       outline: none;
       padding: 0 5px;
     }
+    .cell-input.wide-col { min-width: 88px; width: 88px; }
     .cell-input.ket-input {
-      min-width: 150px;
-      width: 150px;
-      max-width: 260px;
+      min-width: 165px;
+      width: 165px;
+      max-width: 280px;
       text-align: left;
       padding: 0 8px;
     }
     .cell-input:focus { background: #fef9c3; border-radius: 4px; }
 
-    .sign-box {
-      border: 1px solid #0f172a;
-      padding: 12px 14px;
-      font-size: 12.5px;
-      background: #fafafa;
-      margin-top: 12px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 12px;
+    .check-box-btn {
+      width: 25px;
+      height: 25px;
+      border: 1.5px solid #64748b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 6px;
+      font-weight: 700;
+      color: #15803d;
+      user-select: none;
+      margin: 0 auto;
     }
+    .check-box-btn.checked {
+      background: #dcfce7;
+      border-color: #15803d;
+      box-shadow: inset 0 0 0 1px #15803d;
+    }
+
     .bottom-actions {
       display: flex;
       justify-content: space-between;
@@ -207,8 +218,8 @@
 
 <div class="top-nav">
   <a href="index.html" class="btn btn-back">← Menu</a>
-  <span class="nav-title">PENGAMATAN DESTRUCTIVE GENERATIVE (SAAT PANEN)</span>
-  <button type="button" class="btn btn-send" onclick="confirmSubmitDestructive()">KIRIM DATA</button>
+  <span class="nav-title">FORM PENGAMATAN DISTRIBUSI BUAH MD2</span>
+  <button type="button" class="btn btn-send" onclick="confirmSubmitForm()">KIRIM DATA</button>
 </div>
 
 <div id="syncBanner" class="sync-banner banner-online">
@@ -227,101 +238,81 @@
       </td>
       <td>
         <div style="font-size: 16px; font-weight: bold;">PT. GREAT GIANT PINEAPPLE</div>
-        <div style="font-size: 12px; font-weight: bold; font-style: italic;">Research And Development Departement</div>
+        <div style="font-size: 12px; font-weight: bold; font-style: italic;">Research And Development Department</div>
         <div style="font-size: 14px; font-weight: bold; text-align: center; margin-top: 6px; border-top: 1px solid #000; padding-top: 4px;">
-          PENGAMATAN DESTRUCTIVE GENERATIVE (SAAT PANEN)
+          FORM PENGAMATAN DISTRIBUSI BUAH MD2
         </div>
       </td>
       <td style="width: 175px; font-size: 11.5px; line-height: 1.5;">
-        <div>Doc. : <strong>F/RD/09</strong></div>
+        <div>Doc. : <strong>F/RD/20</strong></div>
         <div>Rev. : <strong>0</strong></div>
-        <div>Page : <strong>1</strong></div>
-        <div>Date : <strong>17 Nov 2026</strong></div>
+        <div>Page : <strong>1 of 1</strong></div>
+        <div>Date : <strong>13 Juli 2017</strong></div>
       </td>
     </tr>
   </table>
 
   <div class="meta-grid">
     <div class="meta-row">
-      <strong>Percobaan :</strong>
-      <input type="text" id="inDestPercobaan" class="meta-input" placeholder="Isi percobaan...">
+      <strong>PERCOBAAN :</strong>
+      <input type="text" id="inPercobaan" class="meta-input" placeholder="Isi percobaan...">
     </div>
     <div class="meta-row">
-      <strong>Tgl. Obs :</strong>
-      <input type="date" id="inDestTgl" class="meta-input">
+      <strong>TGL. PENGAMATAN :</strong>
+      <input type="date" id="inTgl" class="meta-input">
     </div>
     <div class="meta-row">
-      <strong>Lokasi (Wajib) :</strong>
-      <input type="text" id="inDestLokasi" class="meta-input" placeholder="Contoh: 90 D">
+      <strong>LOKASI (Wajib) :</strong>
+      <input type="text" id="inLokasi" class="meta-input" placeholder="Contoh: 90 D">
     </div>
     <div class="meta-row">
-      <strong>Umur :</strong>
-      <input type="text" id="inDestUmur" class="meta-input" placeholder="Isi umur...">
+      <strong>UMUR TANAMAN :</strong>
+      <input type="text" id="inUmur" class="meta-input" placeholder="Isi umur...">
     </div>
   </div>
 
   <div class="table-wrap">
-    <table class="form-grid" id="destructiveTable">
+    <table class="form-grid" id="observationTable">
       <thead>
         <tr>
           <th rowspan="2">Treat</th>
-          <th rowspan="2" style="min-width: 42px;">No.</th>
-          <th colspan="5">D-Leaf</th>
+          <th rowspan="2" style="min-width: 42px;">No</th>
           <th colspan="2">Berat</th>
-          <th colspan="2">Daun</th>
-          <th colspan="2">Buah</th>
-          <th colspan="2">Crown</th>
-          <th colspan="2">Sucker</th>
-          <th rowspan="2">KET</th>
+          <th colspan="2">Panjang</th>
+          <th rowspan="2">Diameter</th>
+          <th rowspan="2">Kemasakan</th>
+          <th rowspan="2">&Sigma;<br>Mata</th>
+          <th rowspan="2">Grade</th>
+          <th rowspan="2" style="min-width: 60px;">Apung</th>
+          <th rowspan="2" style="min-width: 72px;">Tenggelam</th>
+          <th rowspan="2">Keterangan</th>
         </tr>
         <tr>
-          <th>P</th>
-          <th>L</th>
-          <th>Index</th>
-          <th>Warna</th>
-          <th>Brt</th>
-          <th>Total Tan</th>
-          <th>Btg</th>
-          <th>Brt</th>
-          <th>Jml</th>
-          <th>Berat</th>
-          <th>Msk</th>
-          <th>Berat</th>
-          <th>Ket</th>
-          <th>Brt</th>
-          <th>Jml</th>
+          <th>Buah</th>
+          <th>Crown</th>
+          <th>Buah</th>
+          <th>Crown</th>
         </tr>
       </thead>
-      <tbody id="destTableBody"></tbody>
+      <tbody id="tableBody"></tbody>
     </table>
-  </div>
-
-  <div class="sign-box">
-    <div>
-      <div>Reviewed By : <strong>Mandor</strong></div>
-      <div style="margin-top: 6px;">Sign : ___________________ &nbsp; Date : __________</div>
-    </div>
-    <div>
-      <div>Approve By : <strong>Staff Peneliti</strong></div>
-      <div style="margin-top: 6px;">Sign : ___________________ &nbsp; Date : __________</div>
-    </div>
   </div>
 
   <div class="bottom-actions">
     <div class="left-actions">
-      <button type="button" class="btn btn-outline" onclick="addDestRows(10)">+ Tambah 10 Baris</button>
+      <button type="button" class="btn btn-outline" onclick="addMoreRows(10)">+ Tambah 10 Baris</button>
       <button type="button" class="btn btn-danger-outline" onclick="resetDraftForm()">Kosongkan Form</button>
     </div>
-    <button type="button" class="btn btn-send" onclick="confirmSubmitDestructive()">Simpan &amp; Kirim Formulir</button>
+    <button type="button" class="btn btn-send" onclick="confirmSubmitForm()">Simpan &amp; Kirim Formulir</button>
   </div>
 </div>
 
 <script>
-  const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxyPSwtgvAMo2tuN9s01zkJR040zqo0WtzdwOypLGFzTGrtBWtNY9cZ7goVgmykPI7_/exec';
+  const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzPo8bbslq4Hd1QDjomCtUEw8oLBA77krEAo_ei3UbIBzAC8rfvs_WH0vqwG3oon64ldw/exec';
 
-  const DRAFT_KEY = 'ggp_md2_draft_destructive_v1';
+  const DRAFT_KEY = 'ggp_md2_draft_distribusi_v1';
   const QUEUE_KEY = 'ggp_md2_antrean_json_v1';
-  let destRowCounter = 0;
+  let rowCounter = 0;
   let isSyncing = false;
   let saveTimer = null;
 
@@ -337,14 +328,51 @@
     box.textContent = message;
   }
 
-  function autoResizeDestCell(el) {
-    if (!el || !el.classList || !el.classList.contains('cell-input')) return;
-    const len = String(el.value || '').length;
-    const isKet = el.classList.contains('ket-input');
-    const baseWidth = isKet ? 150 : 64;
-    const maxWidth = isKet ? 260 : 165;
-    const calc = Math.max(baseWidth, Math.min(maxWidth, len * 9.5 + 18));
-    el.style.width = calc + 'px';
+  function autoResizeCell(inputEl) {
+    if (!inputEl) return;
+    const len = String(inputEl.value || '').length;
+    const isKet = inputEl.classList.contains('ket-input');
+    const isWide = inputEl.classList.contains('wide-col');
+    const baseWidth = isKet ? 165 : (isWide ? 88 : 68);
+    const maxWidth = isKet ? 280 : 170;
+    const calculated = Math.max(baseWidth, Math.min(maxWidth, len * 9.5 + 18));
+    inputEl.style.width = calculated + 'px';
+  }
+
+  function addMoreRows(count, presetRows) {
+    const tbody = document.getElementById('tableBody');
+    const rowsHtml = [];
+    const startIdx = rowCounter;
+
+    for (let i = 0; i < count; i++) {
+      rowCounter++;
+      const r = rowCounter;
+      const item = (presetRows && presetRows[startIdx + i]) || null;
+      const isApung = Boolean(item && item.apung);
+      const isTenggelam = Boolean(item && item.tenggelam);
+
+      rowsHtml.push(`
+        <tr>
+          <td><input type="text" class="cell-input" data-field="treat" value="${escAttr(item && item.treat)}"></td>
+          <td class="bg-no">${r}</td>
+          <td><input type="text" class="cell-input" data-field="beratBuah" value="${escAttr(item && item.beratBuah)}"></td>
+          <td><input type="text" class="cell-input" data-field="beratCrown" value="${escAttr(item && item.beratCrown)}"></td>
+          <td><input type="text" class="cell-input" data-field="panjangBuah" value="${escAttr(item && item.panjangBuah)}"></td>
+          <td><input type="text" class="cell-input" data-field="panjangCrown" value="${escAttr(item && item.panjangCrown)}"></td>
+          <td><input type="text" class="cell-input" data-field="diameter" value="${escAttr(item && item.diameter)}"></td>
+          <td><input type="text" class="cell-input wide-col" data-field="kemasakan" value="${escAttr(item && item.kemasakan)}"></td>
+          <td><input type="text" class="cell-input" data-field="sigmaMata" value="${escAttr(item && item.sigmaMata)}"></td>
+          <td><input type="text" class="cell-input" data-field="grade" value="${escAttr(item && item.grade)}"></td>
+          <td><div class="check-box-btn ${isApung ? 'checked' : ''}" id="apung_${r}" onclick="toggleExclusive(${r}, 'apung')">${isApung ? '✓' : ''}</div></td>
+          <td><div class="check-box-btn ${isTenggelam ? 'checked' : ''}" id="tenggelam_${r}" onclick="toggleExclusive(${r}, 'tenggelam')">${isTenggelam ? '✓' : ''}</div></td>
+          <td><input type="text" class="cell-input ket-input" data-field="keterangan" placeholder="Keterangan..." value="${escAttr(item && item.keterangan)}"></td>
+        </tr>
+      `);
+    }
+    tbody.insertAdjacentHTML('beforeend', rowsHtml.join(''));
+    tbody.querySelectorAll('.cell-input').forEach(el => {
+      if (el.value) autoResizeCell(el);
+    });
   }
 
   function escAttr(v) {
@@ -352,77 +380,58 @@
     return String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   }
 
-  function addDestRows(count, presetRows) {
-    const tbody = document.getElementById('destTableBody');
-    const htmlList = [];
-    const startIdx = destRowCounter;
+  function toggleExclusive(rowNum, type) {
+    const apungEl = document.getElementById(`apung_${rowNum}`);
+    const tenggelamEl = document.getElementById(`tenggelam_${rowNum}`);
 
-    for (let i = 0; i < count; i++) {
-      destRowCounter++;
-      const r = destRowCounter;
-      const item = (presetRows && presetRows[startIdx + i]) || null;
-      htmlList.push(`
-        <tr>
-          <td><input type="text" class="cell-input" data-field="treat" value="${escAttr(item && item.treat)}"></td>
-          <td class="bg-no">${r}</td>
-          <td><input type="text" class="cell-input" data-field="dleafP" value="${escAttr(item && item.dleafP)}"></td>
-          <td><input type="text" class="cell-input" data-field="dleafL" value="${escAttr(item && item.dleafL)}"></td>
-          <td><input type="text" class="cell-input" data-field="dleafIndex" value="${escAttr(item && item.dleafIndex)}"></td>
-          <td><input type="text" class="cell-input" data-field="dleafWarna" value="${escAttr(item && item.dleafWarna)}"></td>
-          <td><input type="text" class="cell-input" data-field="dleafBrt" value="${escAttr(item && item.dleafBrt)}"></td>
-          <td><input type="text" class="cell-input" data-field="beratTotalTan" value="${escAttr(item && item.beratTotalTan)}"></td>
-          <td><input type="text" class="cell-input" data-field="beratBtg" value="${escAttr(item && item.beratBtg)}"></td>
-          <td><input type="text" class="cell-input" data-field="daunBrt" value="${escAttr(item && item.daunBrt)}"></td>
-          <td><input type="text" class="cell-input" data-field="daunJml" value="${escAttr(item && item.daunJml)}"></td>
-          <td><input type="text" class="cell-input" data-field="buahBerat" value="${escAttr(item && item.buahBerat)}"></td>
-          <td><input type="text" class="cell-input" data-field="buahMsk" value="${escAttr(item && item.buahMsk)}"></td>
-          <td><input type="text" class="cell-input" data-field="crownBerat" value="${escAttr(item && item.crownBerat)}"></td>
-          <td><input type="text" class="cell-input" data-field="crownKet" value="${escAttr(item && item.crownKet)}"></td>
-          <td><input type="text" class="cell-input" data-field="suckerBrt" value="${escAttr(item && item.suckerBrt)}"></td>
-          <td><input type="text" class="cell-input" data-field="suckerJml" value="${escAttr(item && item.suckerJml)}"></td>
-          <td><input type="text" class="cell-input ket-input" data-field="keterangan" placeholder="Keterangan..." value="${escAttr(item && item.keterangan)}"></td>
-        </tr>
-      `);
+    if (type === 'apung') {
+      const willCheck = !apungEl.classList.contains('checked');
+      apungEl.classList.toggle('checked', willCheck);
+      apungEl.innerText = willCheck ? '✓' : '';
+      if (willCheck) {
+        tenggelamEl.classList.remove('checked');
+        tenggelamEl.innerText = '';
+      }
+    } else {
+      const willCheck = !tenggelamEl.classList.contains('checked');
+      tenggelamEl.classList.toggle('checked', willCheck);
+      tenggelamEl.innerText = willCheck ? '✓' : '';
+      if (willCheck) {
+        apungEl.classList.remove('checked');
+        apungEl.innerText = '';
+      }
     }
-    tbody.insertAdjacentHTML('beforeend', htmlList.join(''));
-    tbody.querySelectorAll('.cell-input').forEach(el => {
-      if (el.value) autoResizeDestCell(el);
-    });
+    scheduleSaveDraft();
   }
 
-  function collectDestPayload() {
+  function collectFormPayload() {
     const rowsData = [];
-    const trs = document.querySelectorAll('#destTableBody tr');
+    const trs = document.querySelectorAll('#tableBody tr');
     trs.forEach((tr, idx) => {
       const rowNum = idx + 1;
-      const val = f => tr.querySelector(`[data-field="${f}"]`).value.trim();
+      const getVal = f => tr.querySelector(`[data-field="${f}"]`).value.trim();
       rowsData.push({
         no: rowNum,
-        treat: val('treat'),
-        dleafP: val('dleafP'),
-        dleafL: val('dleafL'),
-        dleafIndex: val('dleafIndex'),
-        dleafWarna: val('dleafWarna'),
-        dleafBrt: val('dleafBrt'),
-        beratTotalTan: val('beratTotalTan'),
-        beratBtg: val('beratBtg'),
-        daunBrt: val('daunBrt'),
-        daunJml: val('daunJml'),
-        buahBerat: val('buahBerat'),
-        buahMsk: val('buahMsk'),
-        crownBerat: val('crownBerat'),
-        crownKet: val('crownKet'),
-        suckerBrt: val('suckerBrt'),
-        suckerJml: val('suckerJml'),
-        keterangan: val('keterangan')
+        treat: getVal('treat'),
+        beratBuah: getVal('beratBuah'),
+        beratCrown: getVal('beratCrown'),
+        panjangBuah: getVal('panjangBuah'),
+        panjangCrown: getVal('panjangCrown'),
+        diameter: getVal('diameter'),
+        kemasakan: getVal('kemasakan'),
+        sigmaMata: getVal('sigmaMata'),
+        grade: getVal('grade'),
+        apung: document.getElementById(`apung_${rowNum}`).classList.contains('checked'),
+        tenggelam: document.getElementById(`tenggelam_${rowNum}`).classList.contains('checked'),
+        keterangan: getVal('keterangan')
       });
     });
 
     return {
-      percobaan: document.getElementById('inDestPercobaan').value.trim(),
-      lokasi: document.getElementById('inDestLokasi').value.trim(),
-      tglPengamatan: document.getElementById('inDestTgl').value,
-      umurTanaman: document.getElementById('inDestUmur').value.trim(),
+      percobaan: document.getElementById('inPercobaan').value.trim(),
+      lokasi: document.getElementById('inLokasi').value.trim(),
+      tglPengamatan: document.getElementById('inTgl').value,
+      umurTanaman: document.getElementById('inUmur').value.trim(),
       rows: rowsData
     };
   }
@@ -433,13 +442,11 @@
   }
 
   function saveDraftNow() {
-    const payload = collectDestPayload();
+    const payload = collectFormPayload();
     const hasContent = payload.percobaan || payload.lokasi || payload.umurTanaman ||
       payload.rows.some(r =>
-        r.treat || r.dleafP || r.dleafL || r.dleafIndex || r.dleafWarna || r.dleafBrt ||
-        r.beratTotalTan || r.beratBtg || r.daunBrt || r.daunJml ||
-        r.buahBerat || r.buahMsk || r.crownBerat || r.crownKet ||
-        r.suckerBrt || r.suckerJml || r.keterangan
+        r.treat || r.beratBuah || r.beratCrown || r.panjangBuah || r.panjangCrown ||
+        r.diameter || r.kemasakan || r.sigmaMata || r.grade || r.apung || r.tenggelam || r.keterangan
       );
 
     if (hasContent) {
@@ -455,37 +462,37 @@
     }
   }
 
-  function initDestForm() {
+  function initForm() {
     const savedRaw = localStorage.getItem(DRAFT_KEY);
-    document.getElementById('destTableBody').innerHTML = '';
-    destRowCounter = 0;
+    document.getElementById('tableBody').innerHTML = '';
+    rowCounter = 0;
 
     if (savedRaw) {
       try {
         const draft = JSON.parse(savedRaw);
-        document.getElementById('inDestPercobaan').value = draft.percobaan || '';
-        document.getElementById('inDestLokasi').value = draft.lokasi || '';
-        document.getElementById('inDestUmur').value = draft.umurTanaman || '';
-        document.getElementById('inDestTgl').value = draft.tglPengamatan || new Date().toISOString().split('T')[0];
-        const totalRows = Math.max(24, (draft.rows && draft.rows.length) || 24);
-        addDestRows(totalRows, draft.rows || []);
+        document.getElementById('inPercobaan').value = draft.percobaan || '';
+        document.getElementById('inLokasi').value = draft.lokasi || '';
+        document.getElementById('inUmur').value = draft.umurTanaman || '';
+        document.getElementById('inTgl').value = draft.tglPengamatan || new Date().toISOString().split('T')[0];
+        const totalRows = Math.max(75, (draft.rows && draft.rows.length) || 75);
+        addMoreRows(totalRows, draft.rows || []);
         document.getElementById('draftSavedTime').textContent = 'Draft sebelumnya dipulihkan';
         return;
       } catch (e) {}
     }
 
-    document.getElementById('inDestPercobaan').value = '';
-    document.getElementById('inDestLokasi').value = '';
-    document.getElementById('inDestUmur').value = '';
-    document.getElementById('inDestTgl').valueAsDate = new Date();
-    addDestRows(24);
+    document.getElementById('inPercobaan').value = '';
+    document.getElementById('inLokasi').value = '';
+    document.getElementById('inUmur').value = '';
+    document.getElementById('inTgl').valueAsDate = new Date();
+    addMoreRows(75);
   }
 
   function resetDraftForm() {
     if (!confirm('Hapus semua ketikan di formulir ini dan mulai dari kosong?')) return;
     localStorage.removeItem(DRAFT_KEY);
     document.getElementById('draftSavedTime').textContent = '';
-    initDestForm();
+    initForm();
   }
 
   function getQueue() {
@@ -579,31 +586,29 @@
     return sentCount > 0;
   }
 
-  async function confirmSubmitDestructive() {
-    const payload = collectDestPayload();
+  async function confirmSubmitForm() {
+    const payload = collectFormPayload();
     if (!payload.lokasi) {
       alert('Kolom LOKASI wajib diisi sebagai identitas wilayah pengamatan!');
-      document.getElementById('inDestLokasi').focus();
+      document.getElementById('inLokasi').focus();
       return;
     }
 
     const hasRow = payload.rows.some(r =>
-      r.treat || r.dleafP || r.dleafL || r.dleafIndex || r.dleafWarna || r.dleafBrt ||
-      r.beratTotalTan || r.beratBtg || r.daunBrt || r.daunJml ||
-      r.buahBerat || r.buahMsk || r.crownBerat || r.crownKet ||
-      r.suckerBrt || r.suckerJml || r.keterangan
+      r.treat || r.beratBuah || r.beratCrown || r.panjangBuah || r.panjangCrown ||
+      r.diameter || r.kemasakan || r.sigmaMata || r.grade || r.apung || r.tenggelam || r.keterangan
     );
     if (!hasRow) {
       alert('Minimal isi 1 baris data tabel sebelum mengirim!');
       return;
     }
 
-    if (!confirm('Apakah Anda sudah yakin semua data pengamatan destructive benar dan siap dikirim?')) return;
+    if (!confirm('Apakah Anda sudah yakin semua data yang diisi benar dan siap dikirim?')) return;
 
     const queue = getQueue();
     queue.push({
       id: 'Q-' + Date.now(),
-      formType: 'destructive',
+      formType: 'distribusi',
       createdAt: new Date().toISOString(),
       payload: payload
     });
@@ -611,7 +616,7 @@
 
     localStorage.removeItem(DRAFT_KEY);
     document.getElementById('draftSavedTime').textContent = '';
-    initDestForm();
+    initForm();
     updateBanner();
 
     if (!navigator.onLine) {
@@ -632,7 +637,7 @@
 
   document.addEventListener('input', e => {
     if (e.target.classList.contains('cell-input')) {
-      autoResizeDestCell(e.target);
+      autoResizeCell(e.target);
     }
     if (e.target.matches('.cell-input, .meta-input')) {
       scheduleSaveDraft();
@@ -655,7 +660,7 @@
     }
   }, 15000);
 
-  initDestForm();
+  initForm();
   updateBanner();
   processQueue(true);
 </script>
