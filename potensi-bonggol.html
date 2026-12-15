@@ -507,7 +507,7 @@
       return Number.isFinite(n) ? n : null;
     }
 
-    function fmtNum(n, decimals = 4) {
+    function fmtNum(n, decimals = 2) {
       if (n === null || n === undefined || !Number.isFinite(n)) return '';
       return Number(n).toFixed(decimals);
     }
@@ -781,25 +781,25 @@
       const adArr = [];
 
       metricsList.forEach((m, idx) => {
-        const setTxt = (id, val, dec = 4) => {
+        const setTxt = (id, val, dec = 2) => {
           const el = document.getElementById(id);
           if (el) el.textContent = val === null ? '' : fmtNum(val, dec);
         };
 
         setTxt(`f_induk_total_${idx}`, m.sumIndukSample, 0);
-        setTxt(`f_induk_gt15_rata_${idx}`, m.iRata, 4);
-        setTxt(`f_induk_le15_rata_${idx}`, m.lRata, 4);
+        setTxt(`f_induk_gt15_rata_${idx}`, m.iRata, 2);
+        setTxt(`f_induk_le15_rata_${idx}`, m.lRata, 2);
 
         setTxt(`f_anak_total_${idx}`, m.sumAnakSample, 0);
-        setTxt(`f_anak_gt15_rata_${idx}`, m.qRata, 4);
-        setTxt(`f_anak_le15_rata_${idx}`, m.tRata, 4);
+        setTxt(`f_anak_gt15_rata_${idx}`, m.qRata, 2);
+        setTxt(`f_anak_le15_rata_${idx}`, m.tRata, 2);
 
-        setTxt(`f_pot_induk_gt15_${idx}`, m.yPotIndukGt15, 4);
-        setTxt(`f_pot_anak_gt15_${idx}`, m.zPotAnakGt15, 4);
-        setTxt(`f_pot_bonggol_tot_${idx}`, m.aaTotalPotBonggol, 4);
-        setTxt(`f_pot_induk_le15_${idx}`, m.abPotBrossIndukLe15, 4);
-        setTxt(`f_pot_anak_le15_${idx}`, m.acPotBrossAnakLe15, 4);
-        setTxt(`f_pot_bross_tot_${idx}`, m.adTotalPotBross, 4);
+        setTxt(`f_pot_induk_gt15_${idx}`, m.yPotIndukGt15, 2);
+        setTxt(`f_pot_anak_gt15_${idx}`, m.zPotAnakGt15, 2);
+        setTxt(`f_pot_bonggol_tot_${idx}`, m.aaTotalPotBonggol, 2);
+        setTxt(`f_pot_induk_le15_${idx}`, m.abPotBrossIndukLe15, 2);
+        setTxt(`f_pot_anak_le15_${idx}`, m.acPotBrossAnakLe15, 2);
+        setTxt(`f_pot_bross_tot_${idx}`, m.adTotalPotBross, 2);
 
         if (m.hasPlotNo) {
           if (m.aaTotalPotBonggol !== null) aaArr.push(m.aaTotalPotBonggol);
@@ -811,8 +811,8 @@
       const avgAA = avg(aaArr);
       const avgAD = avg(adArr);
 
-      document.getElementById('avgPotBonggolTotal').textContent = avgAA !== null ? fmtNum(avgAA, 4) : '0.0000';
-      document.getElementById('avgPotBrossTotal').textContent = avgAD !== null ? fmtNum(avgAD, 4) : '0.0000';
+      document.getElementById('avgPotBonggolTotal').textContent = avgAA !== null ? fmtNum(avgAA, 2) : '0.00';
+      document.getElementById('avgPotBrossTotal').textContent = avgAD !== null ? fmtNum(avgAD, 2) : '0.00';
     }
 
     function addPlotBlock(count) {
