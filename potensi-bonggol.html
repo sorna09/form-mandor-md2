@@ -589,19 +589,19 @@
           let rowHtml = `<tr class="${plotClass} ${sepClass}" data-plot-index="${pIdx}" data-row-index="${rIdx}">`;
 
           if (isFirstRow) {
-            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="text" class="cell-input plot-no-input p-no-plot" placeholder="Plot ${pIdx + 1}" value="${escAttr(plot.noPlot)}"></td>`;
+            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="numeric" class="cell-input plot-no-input p-no-plot" placeholder="Plot ${pIdx + 1}" value="${escAttr(plot.noPlot)}"></td>`;
           }
 
-          rowHtml += `<td><input type="text" inputmode="text" class="cell-input baris-input p-baris-ke" value="${escAttr(barisVal)}"></td>`;
+          rowHtml += `<td><input type="text" inputmode="numeric" class="cell-input baris-input p-baris-ke" value="${escAttr(barisVal)}"></td>`;
           rowHtml += `<td><input type="text" inputmode="decimal" class="cell-input p-induk-sample" placeholder="0" value="${escAttr(indukSampleVal)}"></td>`;
 
           if (isFirstRow) {
             rowHtml += `<td rowspan="${ROWS_PER_PLOT}" class="formula-cell" id="f_induk_total_${pIdx}"></td>`;
-            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="decimal" class="cell-input p-induk-gt15-jml" placeholder="0" value="${escAttr(plot.indukGt15Jml)}"></td>`;
+            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="numeric" class="cell-input p-induk-gt15-jml" placeholder="0" value="${escAttr(plot.indukGt15Jml)}"></td>`;
             rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="decimal" class="cell-input p-induk-gt15-brt" placeholder="0" value="${escAttr(plot.indukGt15Berat)}"></td>`;
             rowHtml += `<td rowspan="${ROWS_PER_PLOT}" class="formula-cell" id="f_induk_gt15_rata_${pIdx}"></td>`;
 
-            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="decimal" class="cell-input p-induk-le15-jml" placeholder="0" value="${escAttr(plot.indukLe15Jml)}"></td>`;
+            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="numeric" class="cell-input p-induk-le15-jml" placeholder="0" value="${escAttr(plot.indukLe15Jml)}"></td>`;
             rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="decimal" class="cell-input p-induk-le15-brt" placeholder="0" value="${escAttr(plot.indukLe15Berat)}"></td>`;
             rowHtml += `<td rowspan="${ROWS_PER_PLOT}" class="formula-cell" id="f_induk_le15_rata_${pIdx}"></td>`;
           }
@@ -610,17 +610,17 @@
 
           if (isFirstRow) {
             rowHtml += `<td rowspan="${ROWS_PER_PLOT}" class="formula-cell" id="f_anak_total_${pIdx}"></td>`;
-            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="decimal" class="cell-input p-anak-gt15-jml" placeholder="0" value="${escAttr(plot.anakGt15Jml)}"></td>`;
+            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="numeric" class="cell-input p-anak-gt15-jml" placeholder="0" value="${escAttr(plot.anakGt15Jml)}"></td>`;
             rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="decimal" class="cell-input p-anak-gt15-brt" placeholder="0" value="${escAttr(plot.anakGt15Berat)}"></td>`;
             rowHtml += `<td rowspan="${ROWS_PER_PLOT}" class="formula-cell" id="f_anak_gt15_rata_${pIdx}"></td>`;
 
-            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="decimal" class="cell-input p-anak-le15-jml" placeholder="0" value="${escAttr(plot.anakLe15Jml)}"></td>`;
+            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="numeric" class="cell-input p-anak-le15-jml" placeholder="0" value="${escAttr(plot.anakLe15Jml)}"></td>`;
             rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="decimal" class="cell-input p-anak-le15-brt" placeholder="0" value="${escAttr(plot.anakLe15Berat)}"></td>`;
             rowHtml += `<td rowspan="${ROWS_PER_PLOT}" class="formula-cell" id="f_anak_le15_rata_${pIdx}"></td>`;
 
             rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="decimal" class="cell-input p-luas-ha" placeholder="0" value="${escAttr(plot.luasPlotHa)}"></td>`;
-            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="decimal" class="cell-input p-pop-induk" placeholder="0" value="${escAttr(plot.popIndukanHa)}"></td>`;
-            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="decimal" class="cell-input p-pop-anak" placeholder="0" value="${escAttr(plot.popAnakanHa)}"></td>`;
+            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="numeric" class="cell-input p-pop-induk" placeholder="0" value="${escAttr(plot.popIndukanHa)}"></td>`;
+            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="numeric" class="cell-input p-pop-anak" placeholder="0" value="${escAttr(plot.popAnakanHa)}"></td>`;
 
             rowHtml += `<td rowspan="${ROWS_PER_PLOT}" class="formula-cell" id="f_pot_induk_gt15_${pIdx}"></td>`;
             rowHtml += `<td rowspan="${ROWS_PER_PLOT}" class="formula-cell" id="f_pot_anak_gt15_${pIdx}"></td>`;
