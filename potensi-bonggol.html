@@ -14,7 +14,6 @@
       --ggp-accent: #16a34a;
       --formula-bg: #f0fdf4;
       --formula-border: #86efac;
-      --plot-alt: #f8fafc;
     }
     * { box-sizing: border-box; }
     body {
@@ -91,7 +90,7 @@
     .banner-syncing { background: #dbeafe; color: #1e40af; }
 
     .toast-box {
-      max-width: 1560px;
+      max-width: 1680px;
       margin: 12px auto 0;
       padding: 11px 16px;
       border-radius: 12px;
@@ -106,9 +105,9 @@
 
     .paper-sheet {
       background: #fff;
-      max-width: 1560px;
+      max-width: 1680px;
       margin: 14px auto 36px;
-      padding: 20px;
+      padding: 18px;
       border-radius: 16px;
       border: 1px solid #cbd5e1;
       box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
@@ -117,31 +116,31 @@
     .kop-table {
       width: 100%;
       border-collapse: collapse;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .kop-table td {
       border: 1.5px solid #0f172a;
-      padding: 8px 10px;
+      padding: 7px 10px;
       vertical-align: middle;
     }
     .logo-box {
-      width: 96px;
+      width: 92px;
       text-align: center;
       font-weight: 700;
       color: var(--ggp-primary);
     }
     .doc-box {
-      width: 190px;
+      width: 195px;
       font-size: 11.5px;
-      line-height: 1.55;
+      line-height: 1.5;
     }
 
     .meta-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 10px 20px;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 8px 18px;
       margin-bottom: 12px;
-      font-size: 13px;
+      font-size: 12.5px;
     }
     .meta-row {
       display: flex;
@@ -157,7 +156,7 @@
       border-bottom: 1.5px dashed #334155;
       outline: none;
       font-size: 13px;
-      padding: 4px 6px;
+      padding: 3px 6px;
       background: transparent;
     }
     .meta-input:focus {
@@ -165,17 +164,13 @@
       background: #f0fdf4;
     }
 
-    .helper-strip {
+    .table-bar {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 9px 12px;
-      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
       font-size: 12px;
       color: #334155;
     }
@@ -183,101 +178,94 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 2px 8px;
+      padding: 3px 10px;
       border-radius: 999px;
       background: var(--formula-bg);
       border: 1px solid var(--formula-border);
       color: var(--ggp-dark);
-      font-weight: 600;
-    }
-
-    .section-heading {
-      margin: 16px 0 8px;
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--ggp-deep);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
+      font-weight: 700;
+      font-size: 11.5px;
     }
 
     .table-wrap {
       width: 100%;
       overflow-x: auto;
       border: 1.5px solid #0f172a;
-      border-radius: 6px;
+      background: #fff;
     }
-    .form-grid {
+    .excel-grid {
       width: max-content;
       min-width: 100%;
       border-collapse: collapse;
-      font-size: 12px;
+      table-layout: fixed;
+      font-size: 11.5px;
     }
-    .form-grid th, .form-grid td {
+    .excel-grid th, .excel-grid td {
       border: 1px solid #0f172a;
       text-align: center;
-      padding: 2px 4px;
-      height: 30px;
-      white-space: nowrap;
+      padding: 2px 3px;
+      vertical-align: middle;
+      overflow: hidden;
     }
-    .form-grid th {
+    .excel-grid thead th {
       background: #e2e8f0;
       font-weight: 700;
       color: #0f172a;
-      padding: 4px 6px;
       line-height: 1.25;
+      padding: 4px 3px;
+      white-space: normal;
+      word-wrap: break-word;
     }
-    .form-grid th.th-induk { background: #dcfce7; }
-    .form-grid th.th-anak { background: #fef9c3; }
-    .form-grid th.th-rekap { background: #e0f2fe; }
+    .excel-grid thead tr:nth-child(1) th { height: 28px; }
+    .excel-grid thead tr:nth-child(2) th { height: 34px; }
+    .excel-grid thead tr:nth-child(3) th { height: 34px; }
+
+    .excel-grid thead th.th-induk { background: #dcfce7; }
+    .excel-grid thead th.th-anak { background: #fef9c3; }
+    .excel-grid thead th.th-rekap { background: #e0f2fe; }
+    .excel-grid thead th.th-blank { background: #f8fafc; }
+
+    .excel-grid tbody td {
+      height: 28px;
+      padding: 0;
+    }
 
     .plot-even td { background: #ffffff; }
     .plot-odd td { background: #f8fafc; }
-
-    .plot-sep-top td {
-      border-top: 2px solid #0f172a !important;
-    }
-
-    .row-tag {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #475569;
-      background: #f1f5f9;
-      padding: 0 5px;
-    }
+    .plot-sep-top td { border-top: 2px solid #0f172a !important; }
 
     .formula-cell {
       background: var(--formula-bg) !important;
       font-weight: 700;
       color: var(--ggp-deep);
       font-variant-numeric: tabular-nums;
+      padding: 0 4px !important;
+      white-space: nowrap;
     }
 
     .cell-input {
-      width: 72px;
-      min-width: 60px;
-      max-width: 120px;
-      height: 25px;
+      width: 100%;
+      height: 100%;
+      min-height: 27px;
       border: none;
       text-align: center;
-      font-size: 12.5px;
+      font-size: 12px;
+      font-family: inherit;
       background: transparent;
       outline: none;
-      padding: 0 4px;
+      padding: 0 3px;
       font-variant-numeric: tabular-nums;
     }
     .cell-input.plot-no-input {
-      width: 62px;
-      font-weight: 700;
+      font-weight: 800;
+      font-size: 12.5px;
     }
-    .cell-input.wide-num {
-      width: 86px;
+    .cell-input.baris-input {
+      font-weight: 600;
+      color: #334155;
     }
     .cell-input:focus {
       background: #fef08a;
-      border-radius: 4px;
     }
 
     .avg-footer-row td {
@@ -285,51 +273,9 @@
       font-weight: 800;
       color: var(--ggp-deep);
       border-top: 2px solid #0f172a !important;
-      height: 34px;
-    }
-
-    .rekap-link-box {
-      margin-top: 18px;
-    }
-    .rekap-table {
-      width: 100%;
-      min-width: 980px;
-      border-collapse: collapse;
-      font-size: 12px;
-    }
-    .rekap-table th, .rekap-table td {
-      border: 1px solid #0f172a;
-      padding: 4px 6px;
-      text-align: center;
-      height: 31px;
-      white-space: nowrap;
-    }
-    .rekap-table th {
-      background: #e2e8f0;
-      font-weight: 700;
-    }
-    .rekap-table th.th-rekap {
-      background: #e0f2fe;
-    }
-
-    .sign-grid {
-      margin-top: 18px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      font-size: 12.5px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 12px 14px;
-      background: #fafafa;
-    }
-    .sign-col {
-      text-align: center;
-      line-height: 1.5;
-    }
-    .sign-line {
-      margin-top: 34px;
-      font-weight: 700;
+      height: 32px;
+      padding: 0 4px !important;
+      font-variant-numeric: tabular-nums;
     }
 
     .bottom-actions {
@@ -338,7 +284,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 16px;
+      margin-top: 14px;
     }
     .left-actions {
       display: flex;
@@ -378,8 +324,7 @@
         </td>
         <td>
           <div style="font-size: 15px; font-weight: 800;">PT. GREAT GIANT PINEAPPLE</div>
-          <div style="font-size: 11.5px; font-style: italic; font-weight: 600;">Plantation / Nursery &amp; R&amp;D Reference</div>
-          <div style="font-size: 14px; font-weight: 800; text-align: center; margin-top: 6px; border-top: 1px solid #0f172a; padding-top: 4px;">
+          <div style="font-size: 14px; font-weight: 800; text-align: center; margin-top: 6px; border-top: 1px solid #0f172a; padding-top: 5px;">
             Form Pengamatan Potensi Bonggol Nanas
           </div>
         </td>
@@ -411,137 +356,105 @@
       </div>
     </div>
 
-    <div class="helper-strip">
-      <div>
-        <strong>Aturan Plot:</strong> Setiap <strong>1 Plot terdiri dari 7 baris</strong> (<em>Baris Ke</em> &amp; <em>Jumlah Sample Tanaman</em> Indukan/Anakan). Nilai per plot dan potensi Ton/Ha dihitung otomatis sesuai rumus Excel.
+    <div class="table-bar">
+      <span><strong>1 Plot = 7 Baris</strong> (Baris Ke &amp; Jumlah Sample Tanaman Indukan/Anakan)</span>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <span id="plotCountBadge" style="font-weight: 700;">Jumlah Plot: 2 (14 Baris)</span>
+        <span class="legend-pill">Sel Hijau Muda = Rumus Otomatis</span>
       </div>
-      <span class="legend-pill">Hijau Muda = Rumus Otomatis (Tidak Perlu Diketik)</span>
-    </div>
-
-    <div class="section-heading">
-      <span>1. Tabel Utama: Sample Tanaman (7 Baris/Plot), Bonggol Terseset &amp; Potensi Ton/Ha</span>
-      <span id="plotCountBadge" style="font-size: 12px; color: #475569;">Jumlah Plot: 0 (0 Baris)</span>
     </div>
 
     <div class="table-wrap">
-      <table class="form-grid" id="bonggolMainTable">
+      <table class="excel-grid" id="bonggolMainTable">
+        <colgroup>
+          <col style="width: 58px;">  <!-- C: No. Plot -->
+          <col style="width: 68px;">  <!-- D: Baris Ke -->
+          <col style="width: 74px;">  <!-- E: Jumlah Sample Tanaman (Indukan) -->
+          <col style="width: 74px;">  <!-- F: Total Sample Tanaman (Indukan) -->
+          <col style="width: 68px;">  <!-- G: Induk >15 Total Jumlah (Btg) -->
+          <col style="width: 68px;">  <!-- H: Induk >15 Total Berat (Kg) -->
+          <col style="width: 74px;">  <!-- I: Induk >15 Rata2 Berat (Kg) -->
+          <col style="width: 68px;">  <!-- J: Induk <=15 Total Jumlah (Btg) -->
+          <col style="width: 68px;">  <!-- K: Induk <=15 Total Berat (Kg) -->
+          <col style="width: 74px;">  <!-- L: Induk <=15 Rata2 Berat (Kg) -->
+          <col style="width: 74px;">  <!-- M: Jumlah Sample Tanaman (Anakan) -->
+          <col style="width: 74px;">  <!-- N: Total Sample Tanaman (Anakan) -->
+          <col style="width: 68px;">  <!-- O: Anak >15 Total Jumlah (Btg) -->
+          <col style="width: 68px;">  <!-- P: Anak >15 Total Berat (Kg) -->
+          <col style="width: 74px;">  <!-- Q: Anak >15 Rata2 Berat (Kg) -->
+          <col style="width: 68px;">  <!-- R: Anak <=15 Total Jumlah (Btg) -->
+          <col style="width: 68px;">  <!-- S: Anak <=15 Total Berat (Kg) -->
+          <col style="width: 74px;">  <!-- T: Anak <=15 Rata2 Berat (Kg) -->
+          <col style="width: 68px;">  <!-- V: Luas Plot (Ha) -->
+          <col style="width: 74px;">  <!-- W: Populasi/ha Indukan -->
+          <col style="width: 74px;">  <!-- X: Populasi/ha Anakan -->
+          <col style="width: 78px;">  <!-- Y: Potensi Bonggol Indukan > 15 cm -->
+          <col style="width: 78px;">  <!-- Z: Potensi Bonggol Anakan > 15 cm -->
+          <col style="width: 78px;">  <!-- AA: Potensi Bonggol Total -->
+          <col style="width: 78px;">  <!-- AB: Potensi Bross Indukan <= 15 cm -->
+          <col style="width: 78px;">  <!-- AC: Potensi Bross Anakan <= 15 cm -->
+          <col style="width: 78px;">  <!-- AD: Potensi Bross Total -->
+        </colgroup>
         <thead>
+          <!-- Row 9 Excel -->
           <tr>
-            <th rowspan="3" style="min-width: 66px;">No.<br>Plot</th>
-            <th rowspan="3" style="min-width: 72px;">Baris<br>Ke</th>
-            <th colspan="9" class="th-induk">Tanaman Indukan</th>
-            <th colspan="9" class="th-anak">Tanaman Anakan</th>
-            <th colspan="8" class="th-rekap">Populasi &amp; Potensi (Ton/Ha)</th>
+            <th rowspan="3">No.<br>Plot</th>
+            <th rowspan="3">Baris<br>Ke</th>
+            <th colspan="8" class="th-induk">Tanaman Indukan</th>
+            <th colspan="8" class="th-anak">Tanaman Anakan</th>
+            <th colspan="9" class="th-blank"></th>
           </tr>
+          <!-- Row 10 Excel -->
           <tr>
             <th rowspan="2" class="th-induk">Jumlah<br>Sample<br>Tanaman</th>
-            <th rowspan="2" class="th-induk">Total<br>Sample<br>Tanaman<br>(SUM 7 Brs)</th>
+            <th rowspan="2" class="th-induk">Total<br>Sample<br>Tanaman</th>
             <th colspan="3" class="th-induk">Bonggol Terseset<br>Panjang &gt; 15 cm</th>
             <th colspan="3" class="th-induk">Bonggol Terseset<br>Panjang &le; 15 cm</th>
             <th rowspan="2" class="th-anak">Jumlah<br>Sample<br>Tanaman</th>
-            <th rowspan="2" class="th-anak">Total<br>Sample<br>Tanaman<br>(SUM 7 Brs)</th>
+            <th rowspan="2" class="th-anak">Total<br>Sample<br>Tanaman</th>
             <th colspan="3" class="th-anak">Bonggol Terseset<br>Panjang &gt; 15 cm</th>
             <th colspan="3" class="th-anak">Bonggol Terseset<br>Panjang &le; 15 cm</th>
-            <th rowspan="2" class="th-rekap">Luas<br>Plot (Ha)</th>
+            <th class="th-blank"></th>
             <th colspan="2" class="th-rekap">Populasi/ha</th>
-            <th colspan="3" class="th-rekap">Potensi Bonggol<br>(Ton/Ha)</th>
-            <th colspan="2" class="th-rekap">Potensi Bross<br>(Ton/Ha)</th>
+            <th colspan="3" class="th-rekap">Potensi Bonggol (Ton/Ha)</th>
+            <th colspan="3" class="th-rekap">Potensi Bross (Ton/Ha)</th>
           </tr>
+          <!-- Row 11 Excel -->
           <tr>
-            <th class="th-induk">Total Jml<br>(Btg)</th>
-            <th class="th-induk">Total Brt<br>(Kg)</th>
-            <th class="th-induk">Rata2 Brt<br>(Kg)</th>
-            <th class="th-induk">Total Jml<br>(Btg)</th>
-            <th class="th-induk">Total Brt<br>(Kg)</th>
-            <th class="th-induk">Rata2 Brt<br>(Kg)</th>
-            <th class="th-anak">Total Jml<br>(Btg)</th>
-            <th class="th-anak">Total Brt<br>(Kg)</th>
-            <th class="th-anak">Rata2 Brt<br>(Kg)</th>
-            <th class="th-anak">Total Jml<br>(Btg)</th>
-            <th class="th-anak">Total Brt<br>(Kg)</th>
-            <th class="th-anak">Rata2 Brt<br>(Kg)</th>
+            <th class="th-induk">Total Jumlah<br>(Btg)</th>
+            <th class="th-induk">Total Berat<br>(Kg)</th>
+            <th class="th-induk">Rata2 Berat<br>(Kg)</th>
+            <th class="th-induk">Total Jumlah<br>(Btg)</th>
+            <th class="th-induk">Total Berat<br>(Kg)</th>
+            <th class="th-induk">Rata2 Berat<br>(Kg)</th>
+            <th class="th-anak">Total Jumlah<br>(Btg)</th>
+            <th class="th-anak">Total Berat<br>(Kg)</th>
+            <th class="th-anak">Rata2 Berat<br>(Kg)</th>
+            <th class="th-anak">Total Jumlah<br>(Btg)</th>
+            <th class="th-anak">Total Berat<br>(Kg)</th>
+            <th class="th-anak">Rata2 Berat<br>(Kg)</th>
+            <th class="th-rekap">Luas Plot<br>(Ha)</th>
             <th class="th-rekap">Indukan</th>
             <th class="th-rekap">Anakan</th>
             <th class="th-rekap">Indukan<br>&gt; 15 cm</th>
             <th class="th-rekap">Anakan<br>&gt; 15 cm</th>
-            <th class="th-rekap">Total<br>(Y+Z)</th>
+            <th class="th-rekap">Total</th>
             <th class="th-rekap">Indukan<br>&le; 15 cm</th>
             <th class="th-rekap">Anakan<br>&le; 15 cm</th>
+            <th class="th-rekap">Total</th>
           </tr>
         </thead>
         <tbody id="bonggolMainBody"></tbody>
         <tfoot>
           <tr class="avg-footer-row">
-            <td colspan="22" style="text-align: right; padding-right: 10px;">
-              RATA-RATA POTENSI PER PLOT (AVERAGE) :
-            </td>
-            <td id="avgPotIndukGt15">0.0000</td>
-            <td id="avgPotAnakGt15">0.0000</td>
+            <td colspan="18" style="background: #fff !important; border-left: none; border-bottom: none;"></td>
+            <td colspan="5" style="text-align: right; padding-right: 8px !important;">RATA-RATA (AVERAGE) :</td>
             <td id="avgPotBonggolTotal">0.0000</td>
-            <td id="avgPotIndukLe15">0.0000</td>
-            <td id="avgPotAnakLe15">0.0000</td>
+            <td colspan="2"></td>
+            <td id="avgPotBrossTotal">0.0000</td>
           </tr>
         </tfoot>
       </table>
-    </div>
-
-    <div class="rekap-link-box">
-      <div class="section-heading">
-        <span>2. Tabel Ringkasan Terkoneksi per Plot (Rekap Potensi Bonggol &amp; Bross)</span>
-        <span style="font-size: 12px; color: #475569;">Sinkron otomatis dengan setiap blok 7 baris di atas</span>
-      </div>
-      <div class="table-wrap">
-        <table class="rekap-table">
-          <thead>
-            <tr>
-              <th>Plot Ke</th>
-              <th>No. Plot</th>
-              <th>Total Sample<br>Indukan (F)</th>
-              <th>Total Sample<br>Anakan (N)</th>
-              <th>Luas Plot<br>(Ha)</th>
-              <th>Populasi/ha<br>Indukan (W)</th>
-              <th>Populasi/ha<br>Anakan (X)</th>
-              <th class="th-rekap">Potensi Bonggol<br>Indukan &gt;15 (Y)</th>
-              <th class="th-rekap">Potensi Bonggol<br>Anakan &gt;15 (Z)</th>
-              <th class="th-rekap">Total Potensi<br>Bonggol (AA)</th>
-              <th class="th-rekap">Potensi Bross<br>Indukan &le;15 (AB)</th>
-              <th class="th-rekap">Potensi Bross<br>Anakan &le;15 (AC)</th>
-              <th class="th-rekap">Total Potensi<br>Bross (AD)</th>
-            </tr>
-          </thead>
-          <tbody id="rekapPlotBody"></tbody>
-          <tfoot>
-            <tr class="avg-footer-row">
-              <td colspan="9" style="text-align: right; padding-right: 10px;">
-                RATA-RATA KESELURUHAN PLOT (AVERAGE) :
-              </td>
-              <td id="rekapAvgBonggol">0.0000</td>
-              <td colspan="2" style="text-align: right; padding-right: 10px;">
-                RATA-RATA BROSS :
-              </td>
-              <td id="rekapAvgBross">0.0000</td>
-            </tr>
-          </tfoot>
-        </table>
-      </div>
-    </div>
-
-    <div class="sign-grid">
-      <div class="sign-col">
-        <div>Dibuat Oleh,</div>
-        <div class="sign-line">_______________________</div>
-        <div>(Pengamat)</div>
-      </div>
-      <div class="sign-col">
-        <div>Diperiksa Oleh,</div>
-        <div class="sign-line">_______________________</div>
-        <div>(Mandor Pengamat)</div>
-      </div>
-      <div class="sign-col">
-        <div>Diketahui Oleh,</div>
-        <div class="sign-line">_______________________</div>
-        <div>(Kasie Pengamat)</div>
-      </div>
     </div>
 
     <div class="bottom-actions">
@@ -679,17 +592,17 @@
             rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="text" class="cell-input plot-no-input p-no-plot" placeholder="Plot ${pIdx + 1}" value="${escAttr(plot.noPlot)}"></td>`;
           }
 
-          rowHtml += `<td><input type="text" inputmode="text" class="cell-input row-tag p-baris-ke" value="${escAttr(barisVal)}"></td>`;
+          rowHtml += `<td><input type="text" inputmode="text" class="cell-input baris-input p-baris-ke" value="${escAttr(barisVal)}"></td>`;
           rowHtml += `<td><input type="text" inputmode="decimal" class="cell-input p-induk-sample" placeholder="0" value="${escAttr(indukSampleVal)}"></td>`;
 
           if (isFirstRow) {
             rowHtml += `<td rowspan="${ROWS_PER_PLOT}" class="formula-cell" id="f_induk_total_${pIdx}"></td>`;
-            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="decimal" class="cell-input wide-num p-induk-gt15-jml" placeholder="0" value="${escAttr(plot.indukGt15Jml)}"></td>`;
-            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="decimal" class="cell-input wide-num p-induk-gt15-brt" placeholder="0" value="${escAttr(plot.indukGt15Berat)}"></td>`;
+            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="decimal" class="cell-input p-induk-gt15-jml" placeholder="0" value="${escAttr(plot.indukGt15Jml)}"></td>`;
+            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="decimal" class="cell-input p-induk-gt15-brt" placeholder="0" value="${escAttr(plot.indukGt15Berat)}"></td>`;
             rowHtml += `<td rowspan="${ROWS_PER_PLOT}" class="formula-cell" id="f_induk_gt15_rata_${pIdx}"></td>`;
 
-            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="decimal" class="cell-input wide-num p-induk-le15-jml" placeholder="0" value="${escAttr(plot.indukLe15Jml)}"></td>`;
-            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="decimal" class="cell-input wide-num p-induk-le15-brt" placeholder="0" value="${escAttr(plot.indukLe15Berat)}"></td>`;
+            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="decimal" class="cell-input p-induk-le15-jml" placeholder="0" value="${escAttr(plot.indukLe15Jml)}"></td>`;
+            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="decimal" class="cell-input p-induk-le15-brt" placeholder="0" value="${escAttr(plot.indukLe15Berat)}"></td>`;
             rowHtml += `<td rowspan="${ROWS_PER_PLOT}" class="formula-cell" id="f_induk_le15_rata_${pIdx}"></td>`;
           }
 
@@ -697,23 +610,24 @@
 
           if (isFirstRow) {
             rowHtml += `<td rowspan="${ROWS_PER_PLOT}" class="formula-cell" id="f_anak_total_${pIdx}"></td>`;
-            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="decimal" class="cell-input wide-num p-anak-gt15-jml" placeholder="0" value="${escAttr(plot.anakGt15Jml)}"></td>`;
-            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="decimal" class="cell-input wide-num p-anak-gt15-brt" placeholder="0" value="${escAttr(plot.anakGt15Berat)}"></td>`;
+            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="decimal" class="cell-input p-anak-gt15-jml" placeholder="0" value="${escAttr(plot.anakGt15Jml)}"></td>`;
+            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="decimal" class="cell-input p-anak-gt15-brt" placeholder="0" value="${escAttr(plot.anakGt15Berat)}"></td>`;
             rowHtml += `<td rowspan="${ROWS_PER_PLOT}" class="formula-cell" id="f_anak_gt15_rata_${pIdx}"></td>`;
 
-            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="decimal" class="cell-input wide-num p-anak-le15-jml" placeholder="0" value="${escAttr(plot.anakLe15Jml)}"></td>`;
-            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="decimal" class="cell-input wide-num p-anak-le15-brt" placeholder="0" value="${escAttr(plot.anakLe15Berat)}"></td>`;
+            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="decimal" class="cell-input p-anak-le15-jml" placeholder="0" value="${escAttr(plot.anakLe15Jml)}"></td>`;
+            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="decimal" class="cell-input p-anak-le15-brt" placeholder="0" value="${escAttr(plot.anakLe15Berat)}"></td>`;
             rowHtml += `<td rowspan="${ROWS_PER_PLOT}" class="formula-cell" id="f_anak_le15_rata_${pIdx}"></td>`;
 
-            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="decimal" class="cell-input wide-num p-luas-ha" placeholder="0" value="${escAttr(plot.luasPlotHa)}"></td>`;
-            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="decimal" class="cell-input wide-num p-pop-induk" placeholder="0" value="${escAttr(plot.popIndukanHa)}"></td>`;
-            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="decimal" class="cell-input wide-num p-pop-anak" placeholder="0" value="${escAttr(plot.popAnakanHa)}"></td>`;
+            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="decimal" class="cell-input p-luas-ha" placeholder="0" value="${escAttr(plot.luasPlotHa)}"></td>`;
+            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="decimal" class="cell-input p-pop-induk" placeholder="0" value="${escAttr(plot.popIndukanHa)}"></td>`;
+            rowHtml += `<td rowspan="${ROWS_PER_PLOT}"><input type="text" inputmode="decimal" class="cell-input p-pop-anak" placeholder="0" value="${escAttr(plot.popAnakanHa)}"></td>`;
 
             rowHtml += `<td rowspan="${ROWS_PER_PLOT}" class="formula-cell" id="f_pot_induk_gt15_${pIdx}"></td>`;
             rowHtml += `<td rowspan="${ROWS_PER_PLOT}" class="formula-cell" id="f_pot_anak_gt15_${pIdx}"></td>`;
             rowHtml += `<td rowspan="${ROWS_PER_PLOT}" class="formula-cell" id="f_pot_bonggol_tot_${pIdx}"></td>`;
             rowHtml += `<td rowspan="${ROWS_PER_PLOT}" class="formula-cell" id="f_pot_induk_le15_${pIdx}"></td>`;
             rowHtml += `<td rowspan="${ROWS_PER_PLOT}" class="formula-cell" id="f_pot_anak_le15_${pIdx}"></td>`;
+            rowHtml += `<td rowspan="${ROWS_PER_PLOT}" class="formula-cell" id="f_pot_bross_tot_${pIdx}"></td>`;
           }
 
           rowHtml += '</tr>';
@@ -774,7 +688,6 @@
 
     function computePlotMetrics(plot, plotIndex) {
       const hasPlotNo = String(plot.noPlot || '').trim() !== '';
-      const effectiveNoPlot = hasPlotNo ? String(plot.noPlot).trim() : '';
 
       const indukSamples = plot.indukJmlSampleList.map(parseNum).filter(n => n !== null);
       const anakSamples = plot.anakJmlSampleList.map(parseNum).filter(n => n !== null);
@@ -835,31 +748,25 @@
       const potBrossTonIndukan = (luasHa !== null && abPotBrossIndukLe15 !== null) ? (abPotBrossIndukLe15 * luasHa) : null;
       const potBrossTonAnakan = (luasHa !== null && acPotBrossAnakLe15 !== null) ? (acPotBrossAnakLe15 * luasHa) : null;
 
-      const showFormula = hasPlotNo;
-
       return {
         plotIndex,
         hasPlotNo,
-        effectiveNoPlot,
-        sumIndukSample: showFormula ? sumIndukSample : null,
-        sumAnakSample: showFormula ? sumAnakSample : null,
-        iRata: showFormula ? iRata : null,
-        lRata: showFormula ? lRata : null,
-        qRata: showFormula ? qRata : null,
-        tRata: showFormula ? tRata : null,
-        yPotIndukGt15: showFormula ? yPotIndukGt15 : null,
-        zPotAnakGt15: showFormula ? zPotAnakGt15 : null,
-        aaTotalPotBonggol: showFormula ? aaTotalPotBonggol : null,
-        abPotBrossIndukLe15: showFormula ? abPotBrossIndukLe15 : null,
-        acPotBrossAnakLe15: showFormula ? acPotBrossAnakLe15 : null,
-        adTotalPotBross: showFormula ? adTotalPotBross : null,
-        luasHa,
-        popInduk,
-        popAnak,
-        potBonggolTonIndukan: showFormula ? potBonggolTonIndukan : null,
-        potBonggolTonAnakan: showFormula ? potBonggolTonAnakan : null,
-        potBrossTonIndukan: showFormula ? potBrossTonIndukan : null,
-        potBrossTonAnakan: showFormula ? potBrossTonAnakan : null
+        sumIndukSample: hasPlotNo ? sumIndukSample : null,
+        sumAnakSample: hasPlotNo ? sumAnakSample : null,
+        iRata: hasPlotNo ? iRata : null,
+        lRata: hasPlotNo ? lRata : null,
+        qRata: hasPlotNo ? qRata : null,
+        tRata: hasPlotNo ? tRata : null,
+        yPotIndukGt15: hasPlotNo ? yPotIndukGt15 : null,
+        zPotAnakGt15: hasPlotNo ? zPotAnakGt15 : null,
+        aaTotalPotBonggol: hasPlotNo ? aaTotalPotBonggol : null,
+        abPotBrossIndukLe15: hasPlotNo ? abPotBrossIndukLe15 : null,
+        acPotBrossAnakLe15: hasPlotNo ? acPotBrossAnakLe15 : null,
+        adTotalPotBross: hasPlotNo ? adTotalPotBross : null,
+        potBonggolTonIndukan: hasPlotNo ? potBonggolTonIndukan : null,
+        potBonggolTonAnakan: hasPlotNo ? potBonggolTonAnakan : null,
+        potBrossTonIndukan: hasPlotNo ? potBrossTonIndukan : null,
+        potBrossTonAnakan: hasPlotNo ? potBrossTonAnakan : null
       };
     }
 
@@ -870,12 +777,7 @@
       document.getElementById('plotCountBadge').textContent =
         `Jumlah Plot: ${plots.length} (${plots.length * ROWS_PER_PLOT} Baris)`;
 
-      const rekapRowsHtml = [];
-      const yArr = [];
-      const zArr = [];
       const aaArr = [];
-      const abArr = [];
-      const acArr = [];
       const adArr = [];
 
       metricsList.forEach((m, idx) => {
@@ -897,53 +799,20 @@
         setTxt(`f_pot_bonggol_tot_${idx}`, m.aaTotalPotBonggol, 4);
         setTxt(`f_pot_induk_le15_${idx}`, m.abPotBrossIndukLe15, 4);
         setTxt(`f_pot_anak_le15_${idx}`, m.acPotBrossAnakLe15, 4);
+        setTxt(`f_pot_bross_tot_${idx}`, m.adTotalPotBross, 4);
 
         if (m.hasPlotNo) {
-          if (m.yPotIndukGt15 !== null) yArr.push(m.yPotIndukGt15);
-          if (m.zPotAnakGt15 !== null) zArr.push(m.zPotAnakGt15);
           if (m.aaTotalPotBonggol !== null) aaArr.push(m.aaTotalPotBonggol);
-          if (m.abPotBrossIndukLe15 !== null) abArr.push(m.abPotBrossIndukLe15);
-          if (m.acPotBrossAnakLe15 !== null) acArr.push(m.acPotBrossAnakLe15);
           if (m.adTotalPotBross !== null) adArr.push(m.adTotalPotBross);
         }
-
-        rekapRowsHtml.push(`
-          <tr>
-            <td>${idx + 1}</td>
-            <td><strong>${escAttr(m.effectiveNoPlot || '-')}</strong></td>
-            <td class="formula-cell">${m.sumIndukSample !== null ? fmtNum(m.sumIndukSample, 0) : ''}</td>
-            <td class="formula-cell">${m.sumAnakSample !== null ? fmtNum(m.sumAnakSample, 0) : ''}</td>
-            <td>${m.luasHa !== null ? fmtNum(m.luasHa, 2) : ''}</td>
-            <td>${m.popInduk !== null ? fmtNum(m.popInduk, 0) : ''}</td>
-            <td>${m.popAnak !== null ? fmtNum(m.popAnak, 0) : ''}</td>
-            <td class="formula-cell">${m.yPotIndukGt15 !== null ? fmtNum(m.yPotIndukGt15, 4) : ''}</td>
-            <td class="formula-cell">${m.zPotAnakGt15 !== null ? fmtNum(m.zPotAnakGt15, 4) : ''}</td>
-            <td class="formula-cell">${m.aaTotalPotBonggol !== null ? fmtNum(m.aaTotalPotBonggol, 4) : ''}</td>
-            <td class="formula-cell">${m.abPotBrossIndukLe15 !== null ? fmtNum(m.abPotBrossIndukLe15, 4) : ''}</td>
-            <td class="formula-cell">${m.acPotBrossAnakLe15 !== null ? fmtNum(m.acPotBrossAnakLe15, 4) : ''}</td>
-            <td class="formula-cell">${m.adTotalPotBross !== null ? fmtNum(m.adTotalPotBross, 4) : ''}</td>
-          </tr>
-        `);
       });
 
-      document.getElementById('rekapPlotBody').innerHTML = rekapRowsHtml.join('');
-
       const avg = arr => arr.length > 0 ? arr.reduce((a, b) => a + b, 0) / arr.length : null;
-      const avgY = avg(yArr);
-      const avgZ = avg(zArr);
       const avgAA = avg(aaArr);
-      const avgAB = avg(abArr);
-      const avgAC = avg(acArr);
       const avgAD = avg(adArr);
 
-      document.getElementById('avgPotIndukGt15').textContent = avgY !== null ? fmtNum(avgY, 4) : '0.0000';
-      document.getElementById('avgPotAnakGt15').textContent = avgZ !== null ? fmtNum(avgZ, 4) : '0.0000';
       document.getElementById('avgPotBonggolTotal').textContent = avgAA !== null ? fmtNum(avgAA, 4) : '0.0000';
-      document.getElementById('avgPotIndukLe15').textContent = avgAB !== null ? fmtNum(avgAB, 4) : '0.0000';
-      document.getElementById('avgPotAnakLe15').textContent = avgAC !== null ? fmtNum(avgAC, 4) : '0.0000';
-
-      document.getElementById('rekapAvgBonggol').textContent = avgAA !== null ? fmtNum(avgAA, 4) : '0.0000';
-      document.getElementById('rekapAvgBross').textContent = avgAD !== null ? fmtNum(avgAD, 4) : '0.0000';
+      document.getElementById('avgPotBrossTotal').textContent = avgAD !== null ? fmtNum(avgAD, 4) : '0.0000';
     }
 
     function addPlotBlock(count) {
