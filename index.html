@@ -230,7 +230,8 @@
     .card-distribusi::before { background: linear-gradient(90deg, #16a34a, #4ade80); }
     .card-destructive::before { background: linear-gradient(90deg, #d97706, #fbbf24); }
     .card-bonggol::before { background: linear-gradient(90deg, #65a30d, #a3e635); }
-
+    .card-tanah::before { background: linear-gradient(90deg, #0284c7, #38bdf8); }
+    
     .menu-card:hover {
       border-color: var(--ggp-accent);
       background: #f0fdf4;
@@ -469,6 +470,20 @@
           <p>Input potensi bonggol &amp; bross per plot. Otomatis simpan draft saat mengetik.</p>
           <span id="tagDraftBonggol" class="draft-tag hidden">Ada Draft Belum Dikirim</span>
         </a>
+
+        <a href="profil-tanah.html" class="menu-card card-tanah">
+          <div class="icon-box icon-green">
+            <img
+              class="menu-icon-img"
+              alt="Ikon Form Profil Tanah"
+              onload="this.classList.add('loaded'); this.nextElementSibling.classList.add('hidden-icon');"
+              onerror="handleAssetFallback(this, ['menu-profil-tanah.png', 'menu-profil-tanah.jpg'], () => { this.classList.remove('loaded'); this.nextElementSibling.classList.remove('hidden-icon'); });">
+            <span class="menu-icon-fallback">🪨</span>
+          </div>
+          <h2>Form Profil Tanah</h2>
+          <p>Input pengamatan kedalaman lapisan tanah &amp; foto dokumentasi. Otomatis simpan draft.</p>
+          <span id="tagDraftTanah" class="draft-tag hidden">Ada Draft Belum Dikirim</span>
+        </a>
       </div>
 
       <div id="queueSection" class="queue-box hidden">
@@ -496,6 +511,7 @@
       'ggp_md2_draft_potensi_bonggol_v2',
       'ggp_md2_draft_potensi_bonggol_v1'
     ];
+    const DRAFT_TANAH_KEY = 'ggp_md2_draft_profil_tanah_v1';
     let isSyncing = false;
 
     function handleAssetFallback(imgEl, candidates, onExhausted) {
@@ -619,13 +635,33 @@
       });
     }
 
+    function hasTanahDraftData() {
+      const raw = localStorage.getItem(DRAFT_TANAH_KEY);
+      if (!raw) return false;
+      try {
+        const d = JSON.parse(raw);
+        if (!d || typeof d !== 'object') return false;
+        if ((d.lokasi || '').trim() || (d.percobaan || '').trim()) return true;
+        return Array.isArray(d.groups) && d.groups.some(g =>
+          (g.plot || '').trim() ||
+          (g.galian || '').trim() ||
+          Boolean(g.foto && g.foto.dataUrl) ||
+          (Array.isArray(g.layers) && g.layers.some(l => (l.kedalaman || '').toString().trim() || (l.keterangan || '').trim()))
+        );
+      } catch (e) {
+        return false;
+      }
+    }
+
     function checkDraftBadges() {
       const d1 = localStorage.getItem(DRAFT_DIST_KEY);
       const d2 = localStorage.getItem(DRAFT_DEST_KEY);
       const d3 = hasBonggolDraftData();
+      const d4 = hasTanahDraftData();
       document.getElementById('tagDraftDist').classList.toggle('hidden', !d1);
       document.getElementById('tagDraftDest').classList.toggle('hidden', !d2);
       document.getElementById('tagDraftBonggol').classList.toggle('hidden', !d3);
+      document.getElementById('tagDraftTanah').classList.toggle('hidden', !d4);
     }
 
     function renderStatusAndQueue() {
@@ -662,7 +698,9 @@
         listEl.innerHTML = queue.map((item, idx) => {
           const label = item.formType === 'destructive'
             ? 'Destructive Panen'
-            : (item.formType === 'potensi_bonggol' ? 'Potensi Bonggol' : 'Distribusi MD2');
+            : (item.formType === 'potensi_bonggol'
+              ? 'Potensi Bonggol'
+              : (item.formType === 'profil_tanah' ? 'Profil Tanah' : 'Distribusi MD2'));
           const lok = (item.payload && item.payload.lokasi) || '-';
           const tgl = (item.payload && item.payload.tglPengamatan) || '-';
           return `<div class="queue-item">
