@@ -591,6 +591,71 @@
       localStorage.setItem(QUEUE_KEY, JSON.stringify(list));
     }
 
+    const INDEX_TANAH_IDB_NAME = 'ggp_md2_tanah_db_v1';
+    const INDEX_TANAH_IDB_STORE = 'antrean_tanah';
+
+    function openIndexTanahIdb() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) return reject(new Error('No IDB'));
+        const req = indexedDB.open(INDEX_TANAH_IDB_NAME, 1);
+        req.onupgradeneeded = function(ev) {
+          const db = ev.target.result;
+          if (!db.objectStoreNames.contains(INDEX_TANAH_IDB_STORE)) {
+            db.createObjectStore(INDEX_TANAH_IDB_STORE, { keyPath: 'queueId' });
+          }
+        };
+        req.onsuccess = function(ev) { resolve(ev.target.result); };
+        req.onerror = function(ev) { reject(ev.target.error); };
+      });
+    }
+
+    async function getIndexTanahIdbItems() {
+      try {
+        const db = await openIndexTanahIdb();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(INDEX_TANAH_IDB_STORE, 'readonly');
+          const req = tx.objectStore(INDEX_TANAH_IDB_STORE).getAll();
+          req.onsuccess = function() { resolve(Array.isArray(req.result) ? req.result : []); };
+          req.onerror = function(ev) { reject(ev.target.error); };
+        });
+      } catch (e) {
+        return [];
+      }
+    }
+
+    async function deleteIndexTanahIdbItem(queueId) {
+      const db = await openIndexTanahIdb();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(INDEX_TANAH_IDB_STORE, 'readwrite');
+        tx.objectStore(INDEX_TANAH_IDB_STORE).delete(queueId);
+        tx.oncomplete = function() { resolve(true); };
+        tx.onerror = function(ev) { reject(ev.target.error); };
+      });
+    }
+
+    async function flushIndexTanahIdb() {
+      if (!navigator.onLine) return;
+      const items = await getIndexTanahIdbItems();
+      for (const item of items) {
+        const response = await fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            formType: 'profil_tanah',
+            payload: item.payload
+          })
+        });
+        const rawText = await response.text();
+        const resJson = JSON.parse(rawText);
+        if (resJson && resJson.success) {
+          await deleteIndexTanahIdbItem(item.queueId);
+        } else {
+          break;
+        }
+      }
+    }
+    
     function hasBonggolDraftData() {
       return DRAFT_BONGGOL_KEYS.some(key => {
         const raw = localStorage.getItem(key);
@@ -758,6 +823,14 @@
           const txt = document.getElementById('netStatusText');
           if (txt) txt.textContent = 'Gagal terhubung ke server (cek URL / koneksi / CORS)';
           break;
+        }
+      }
+
+  if (navigator.onLine) {
+        try {
+          await flushIndexTanahIdb();
+        } catch (idbErr) {
+          console.error('Gagal kirim antrean IndexedDB profil tanah:', idbErr);
         }
       }
 
