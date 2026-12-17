@@ -907,7 +907,13 @@
       }
 
       function saveSharedQueue(list) {
-        localStorage.setItem(QUEUE_KEY, JSON.stringify(list));
+        try {
+          localStorage.setItem(QUEUE_KEY, JSON.stringify(list));
+          return true;
+        } catch (err) {
+          console.error('Gagal menyimpan antrean ke localStorage:', err);
+          return false;
+        }
       }
 
       function getTanahQueueItems() {
@@ -990,7 +996,10 @@
           savedAt: new Date().toISOString()
         };
         queue.push(queueItem);
-        saveSharedQueue(queue);
+        const saved = saveSharedQueue(queue);
+        if (!saved) {
+          throw new Error('Penyimpanan lokal penuh (kemungkinan ukuran foto terlalu besar)');
+        }
         refreshQueueBanner();
         return queueItem;
       }
@@ -1069,30 +1078,35 @@
           return showToast('Isi minimal 1 baris data sebelum mengirim.', 'warn');
         }
 
-        if (navigator.onLine === false) {
-          await pushToSharedQueue(payload);
-          localStorage.removeItem(DRAFT_TANAH_KEY);
-          resetTanahForm(false);
-          showToast('Tidak ada sinyal — Data & foto masuk antrean otomatis.', 'warn');
-          return;
-        }
-
         const btn = document.getElementById('btnSubmitTanah');
         if (btn) btn.disabled = true;
-        isSyncingQueue = true;
-        updateNetworkBadge();
-        showToast('Mengirim data profil tanah & foto ke server...', 'ok');
 
         try {
+          if (navigator.onLine === false) {
+            await pushToSharedQueue(payload);
+            localStorage.removeItem(DRAFT_TANAH_KEY);
+            resetTanahForm(false);
+            showToast('Data disimpan di lokal — menunggu sinyal online untuk dikirim otomatis.', 'warn');
+            return;
+          }
+
+          isSyncingQueue = true;
+          updateNetworkBadge();
+          showToast('Mengirim data profil tanah & foto ke server...', 'ok');
+
           const res = await postSingleQueueItem({ payload: payload });
           localStorage.removeItem(DRAFT_TANAH_KEY);
           resetTanahForm(false);
           showToast('Data profil tanah berhasil dikirim! ID: ' + (res.submissionId || '-'), 'ok');
         } catch (err) {
-          await pushToSharedQueue(payload);
-          localStorage.removeItem(DRAFT_TANAH_KEY);
-          resetTanahForm(false);
-          showToast('Kirim langsung gagal (' + (err.message || err) + '). Data disimpan ke antrean & akan dicoba ulang.', 'warn');
+          try {
+            await pushToSharedQueue(payload);
+            localStorage.removeItem(DRAFT_TANAH_KEY);
+            resetTanahForm(false);
+            showToast('Kirim langsung gagal (' + (err.message || err) + '). Data disimpan di lokal & menunggu sinyal online.', 'warn');
+          } catch (queueErr) {
+            showToast('Gagal menyimpan ke lokal: ' + (queueErr && queueErr.message ? queueErr.message : queueErr), 'err');
+          }
         } finally {
           isSyncingQueue = false;
           if (btn) btn.disabled = false;
