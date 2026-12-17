@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#15803d">
+  <title>Form Pengamatan Profil Tanah - PT. Great Giant Pineapple</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <style>
+    :root {
+      --ggp-deep: #0f3d24;
+      --ggp-dark: #14532d;
+      --ggp-primary: #15803d;
+      --ggp-accent: #16a34a;
+      --bg-paper: #eef2f6;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #1e293b;
+      --border-soft: #334155;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--bg-paper);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 14px 10px 32px;
+    }
+
+    .wrap-page {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-dark {
+      background: #0f172a;
+      color: #ffffff;
+    }
+    .btn-dark:hover:not(:disabled) { background: #1e293b; }
+
+    .btn-success {
+      background: var(--ggp-primary);
+      color: #ffffff;
+      padding: 9px 20px;
+      font-size: 13px;
+    }
+    .btn-success:hover:not(:disabled) { background: var(--ggp-dark); }
+
+    .btn-outline-dark {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #0f172a;
+    }
+    .btn-outline-dark:hover:not(:disabled) { background: #f1f5f9; }
+
+    .btn-outline-secondary {
+      background: #ffffff;
+      color: #334155;
+      border-color: #94a3b8;
+    }
+    .btn-outline-secondary:hover:not(:disabled) { background: #f8fafc; }
+
+    .btn-outline-danger {
+      background: #ffffff;
+      color: #b91c1c;
+      border-color: #fca5a5;
+    }
+    .btn-outline-danger:hover:not(:disabled) { background: #fef2f2; }
+
+    .btn-outline-primary {
+      background: #ffffff;
+      color: #1d4ed8;
+      border-color: #93c5fd;
+    }
+    .btn-outline-primary:hover:not(:disabled) { background: #eff6ff; }
+
+    .btn-primary {
+      background: #2563eb;
+      color: #ffffff;
+    }
+    .btn-primary:hover:not(:disabled) { background: #1d4ed8; }
+
+    .btn-sm {
+      padding: 4px 10px;
+      font-size: 11px;
+    }
+
+    .badge-net {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge-online { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .badge-offline { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .badge-syncing { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+
+    .queue-banner {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: #fef9c3;
+      border: 1px solid #facc15;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .queue-banner.show { display: inline-flex; }
+
+    .status-toast {
+      margin-bottom: 10px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: #e2e8f0;
+      color: #0f172a;
+      display: none;
+    }
+    .status-toast.show { display: block; }
+    .status-toast.ok { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+    .status-toast.warn { background: #fef3c7; color: #78350f; border: 1px solid #fcd34d; }
+    .status-toast.err { background: #fee2e2; color: #7f1d1d; border: 1px solid #fca5a5; }
+
+    .sheet-paper {
+      width: 100%;
+      background: #ffffff;
+      color: var(--ink);
+      border: 2px solid var(--border);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14);
+      overflow-x: auto;
+    }
+
+    .sheet-top-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+
+    .sheet-top-table td,
+    .sheet-top-table th {
+      border: 1.5px solid var(--border);
+      padding: 6px 10px;
+      vertical-align: middle;
+      font-size: 12.5px;
+    }
+
+    .sheet-logo-cell {
+      width: 150px;
+      text-align: center;
+      background: #ffffff;
+    }
+
+    .sheet-logo-cell img {
+      max-height: 64px;
+      max-width: 125px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .sheet-title-cell {
+      text-align: center;
+      font-weight: 800;
+      font-size: 19px;
+      line-height: 1.25;
+      letter-spacing: 0.4px;
+    }
+
+    .sheet-info-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 680px;
+    }
+
+    .sheet-info-table td {
+      border: 1.5px solid var(--border);
+      border-top: none;
+      padding: 6px 10px;
+      vertical-align: middle;
+    }
+
+    .fw-bold { font-weight: 700; }
+    .fw-semibold { font-weight: 600; }
+    .fst-italic { font-style: italic; }
+    .text-center { text-align: center; }
+    .text-muted { color: var(--muted); }
+
+    .sheet-inline-input {
+      border: none;
+      border-bottom: 1px dashed #94a3b8;
+      background: transparent;
+      padding: 2px 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .sheet-inline-input:focus {
+      border-bottom-color: var(--ggp-primary);
+      background: #f0fdf4;
+    }
+
+    .sheet-main-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 680px;
+    }
+
+    .sheet-main-table th {
+      border: 1.5px solid var(--border);
+      background: #cbd5e1;
+      color: var(--ink);
+      font-weight: 700;
+      text-align: center;
+      padding: 8px 6px;
+    }
+
+    .sheet-main-table td {
+      border: 1px solid var(--border-soft);
+      padding: 4px 6px;
+      vertical-align: middle;
+    }
+
+    .sheet-main-table tr.group-end td {
+      border-bottom: 2px solid var(--border);
+    }
+
+    .sheet-cell-input {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 4px 6px;
+      font-size: 13px;
+      color: var(--ink);
+      border-radius: 4px;
+    }
+
+    .sheet-cell-input:focus {
+      outline: none;
+      background: #f0fdf4;
+      border-color: var(--ggp-accent);
+    }
+
+    .doc-upload-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 92px;
+      padding: 4px;
+      text-align: center;
+    }
+
+    .doc-thumb-img {
+      width: 96px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid #64748b;
+      cursor: pointer;
+    }
+
+    .btn-row-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .sheet-sign-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      min-width: 680px;
+    }
+
+    .sheet-sign-table td {
+      border: 1.5px solid var(--border);
+      border-top: none;
+      width: 33.33%;
+      text-align: center;
+      padding: 10px 8px;
+      vertical-align: bottom;
+    }
+
+    .sign-line {
+      margin-top: 34px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .bottom-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .bottom-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tanah-photo-preview-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      z-index: 10050;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .tanah-photo-preview-backdrop.show {
+      display: flex;
+    }
+
+    .tanah-photo-preview-card {
+      background: #ffffff;
+      border-radius: 14px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .tanah-photo-preview-header {
+      padding: 10px 14px;
+      background: #0f172a;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .tanah-photo-preview-body {
+      padding: 14px;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+      flex: 1;
+    }
+
+    .tanah-photo-preview-body img {
+      max-width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .hidden-input { display: none; }
+
+    @media (max-width: 767.98px) {
+      .sheet-title-cell { font-size: 15px; }
+      .sheet-logo-cell { width: 95px; }
+      .sheet-logo-cell img { max-height: 46px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap-page">
+    <div class="top-bar">
+      <div class="top-left">
+        <a href="index.html" class="btn btn-dark btn-sm">← Kembali ke Menu</a>
+        <span id="tanahNetBadge" class="badge-net badge-online">● Online</span>
+      </div>
+
+      <div id="tanahQueueBanner" class="queue-banner">
+        <span>Antrean offline: <span id="tanahQueueCount">0</span></span>
+        <button type="button" id="btnSyncTanahQueue" class="btn btn-dark btn-sm" onclick="syncTanahOfflineQueue()">
+          Kirim Antrean
+        </button>
+      </div>
+    </div>
+
+    <div id="tanahStatusToast" class="status-toast"></div>
+
+    <div class="sheet-paper">
+      <table class="sheet-top-table">
+        <tr>
+          <td class="sheet-logo-cell" rowspan="4">
+            <img
+              id="tanahSheetLogo"
+              src="logo.png"
+              onerror="this.onerror=null;this.src='logo.jpg';"
+              alt="Logo PT. GGP">
+          </td>
+          <td class="sheet-title-cell" rowspan="4">
+            FORM PENGAMATAN<br>PROFIL TANAH
+          </td>
+          <td style="width: 82px; font-weight: 700;">No. Dok</td>
+          <td style="width: 10px; font-weight: 700;">:</td>
+          <td style="width: 155px;" id="tanahDocCode">F/NS/PLT/PPTN/04</td>
+        </tr>
+        <tr>
+          <td style="font-weight: 700;">Rev</td>
+          <td style="font-weight: 700;">:</td>
+          <td id="tanahDocRev">0</td>
+        </tr>
+        <tr>
+          <td style="font-weight: 700;">Page</td>
+          <td style="font-weight: 700;">:</td>
+          <td id="tanahDocPage">1 of 1</td>
+        </tr>
+        <tr>
+          <td style="font-weight: 700;">Date</td>
+          <td style="font-weight: 700;">:</td>
+          <td id="tanahDocDate">08 Desember 2026</td>
+        </tr>
+      </table>
+
+      <table class="sheet-info-table">
+        <tr>
+          <td style="width: 50%;">
+            <span class="fw-bold">Lokasi</span> :
+            <input type="text" id="tanahLokasi" class="sheet-inline-input" style="width: 72%;" placeholder="Contoh: 025F">
+          </td>
+          <td style="width: 50%;">
+            <span class="fw-bold">Tanggal</span> :
+            <input type="date" id="tanahTgl" class="sheet-inline-input" style="width: 68%;">
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <span class="fw-bold">Status</span> :
+            <input type="text" id="tanahUmur" class="sheet-inline-input" style="width: 72%;" value="Profil Tanah" placeholder="Profil Tanah">
+          </td>
+          <td>
+            <span class="fw-bold">Pengama</span> :
+            <input type="text" id="tanahPercobaan" class="sheet-inline-input" style="width: 68%;" placeholder="Nama pengamat">
+          </td>
+        </tr>
+      </table>
+
+      <table class="sheet-main-table">
+        <thead>
+          <tr>
+            <th style="width: 9%;">Plot</th>
+            <th style="width: 9%;">Galian</th>
+            <th style="width: 10%;">Lapisan</th>
+            <th style="width: 16%;">Kedalaman (CM)</th>
+            <th style="width: 28%;">Keterangan</th>
+            <th style="width: 28%;">Dokumentasi</th>
+          </tr>
+        </thead>
+        <tbody id="tanahSheetBody"></tbody>
+      </table>
+
+      <table class="sheet-sign-table">
+        <tr>
+          <td>
+            <div class="sign-line">......................</div>
+            <div class="fw-semibold" style="margin-top: 4px;">Pengamat</div>
+          </td>
+          <td>
+            <div class="sign-line">......................</div>
+            <div class="fw-semibold" style="margin-top: 4px;">Mandor PPTN</div>
+          </td>
+          <td>
+            <div class="sign-line">......................</div>
+            <div class="fw-semibold" style="margin-top: 4px;">Kasie PPTN PG 1</div>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="bottom-bar">
+      <div class="bottom-left">
+        <button type="button" class="btn btn-outline-dark btn-sm" onclick="addTanahGroupRow()">
+          + Tambah Kelompok Galian
+        </button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="saveTanahDraftOffline(true)">
+          Simpan Draft
+        </button>
+        <button type="button" class="btn btn-outline-danger btn-sm" onclick="resetTanahForm(true)">
+          Bersihkan
+        </button>
+      </div>
+
+      <button type="button" id="btnSubmitTanah" class="btn btn-success" onclick="submitTanahForm()">
+        Kirim Data Profil Tanah
+      </button>
+    </div>
+  </div>
+
+  <div id="tanahPhotoPreviewModal" class="tanah-photo-preview-backdrop" onclick="if(event.target===this)closeTanahFotoModal()">
+    <div class="tanah-photo-preview-card">
+      <div class="tanah-photo-preview-header">
+        <span class="fw-semibold" id="tanahPhotoPreviewTitle">Preview Foto Dokumentasi</span>
+        <button type="button" class="btn btn-outline-light btn-sm" onclick="closeTanahFotoModal()">Close</button>
+      </div>
+      <div class="tanah-photo-preview-body">
+        <img id="tanahPhotoPreviewImg" src="" alt="Preview Foto">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzRKIXvjNCzxPk0aFPptT7S4Y6a5Xh_1d8elkgcePMq4GTczkBT_qWryvrmavGe9Uq2/exec';
+      const QUEUE_KEY = 'ggp_md2_antrean_json_v1';
+      const DRAFT_TANAH_KEY = 'ggp_md2_draft_profil_tanah_v1';
+
+      let tanahDocSettings = {
+        Doc: 'F/NS/PLT/PPTN/04',
+        Rev: '0',
+        Page: '1 of 1',
+        Date: '08 Desember 2026'
+      };
+
+      let tanahGroups = [];
+      let draftTimer = null;
+      let isSyncingQueue = false;
+
+      function showToast(msg, type) {
+        const el = document.getElementById('tanahStatusToast');
+        if (!el) return;
+        el.textContent = msg;
+        el.className = 'status-toast show ' + (type || '');
+      }
+
+      function hideToast() {
+        const el = document.getElementById('tanahStatusToast');
+        if (el) el.className = 'status-toast';
+      }
+
+      function createDefaultGroups() {
+        return [1, 2, 3].map(() => ({
+          plot: '',
+          galian: '',
+          foto: null,
+          layers: [
+            { lapisan: '1', kedalaman: '', keterangan: '' },
+            { lapisan: '2', kedalaman: '', keterangan: '' },
+            { lapisan: '3', kedalaman: '', keterangan: '' }
+          ]
+        }));
+      }
+
+      function escapeAttr(val) {
+        return String(val || '')
+          .replace(/&/g, '&amp;')
+          .replace(/"/g, '&quot;')
+          .replace(/</g, '&lt;');
+      }
+
+      function snapshotCurrentGroups() {
+        const tbody = document.getElementById('tanahSheetBody');
+        if (!tbody) return;
+        const rows = Array.from(tbody.querySelectorAll('tr[data-group-idx]'));
+        if (!rows.length) return;
+
+        const nextGroups = [];
+        const byGroup = {};
+
+        rows.forEach(tr => {
+          const gIdx = Number(tr.getAttribute('data-group-idx'));
+          if (!byGroup[gIdx]) {
+            const prevFoto = (tanahGroups[gIdx] && tanahGroups[gIdx].foto) || null;
+            const plotInput = tr.querySelector('.tanah-plot-input');
+            const galianInput = tr.querySelector('.tanah-galian-input');
+            byGroup[gIdx] = {
+              plot: plotInput ? plotInput.value : ((tanahGroups[gIdx] && tanahGroups[gIdx].plot) || ''),
+              galian: galianInput ? galianInput.value : ((tanahGroups[gIdx] && tanahGroups[gIdx].galian) || ''),
+              foto: prevFoto,
+              layers: []
+            };
+            nextGroups.push(byGroup[gIdx]);
+          }
+          const lyrVal = (tr.querySelector('.tanah-lapisan-input') && tr.querySelector('.tanah-lapisan-input').value) || '';
+          const kedVal = (tr.querySelector('.tanah-kedalaman-input') && tr.querySelector('.tanah-kedalaman-input').value) || '';
+          const ketVal = (tr.querySelector('.tanah-ket-input') && tr.querySelector('.tanah-ket-input').value) || '';
+          byGroup[gIdx].layers.push({
+            lapisan: lyrVal,
+            kedalaman: kedVal,
+            keterangan: ketVal
+          });
+        });
+
+        if (nextGroups.length) tanahGroups = nextGroups;
+      }
+
+      function hasMeaningfulDraftData(draft) {
+        if (!draft || typeof draft !== 'object') return false;
+        if ((draft.lokasi || '').trim() || (draft.percobaan || '').trim()) return true;
+        return Array.isArray(draft.groups) && draft.groups.some(g =>
+          (g.plot || '').trim() ||
+          (g.galian || '').trim() ||
+          Boolean(g.foto && g.foto.dataUrl) ||
+          (Array.isArray(g.layers) && g.layers.some(l => (l.kedalaman || '').toString().trim() || (l.keterangan || '').trim()))
+        );
+      }
+
+      function writeDraftToStorage() {
+        snapshotCurrentGroups();
+        const draftObj = {
+          lokasi: (document.getElementById('tanahLokasi').value || ''),
+          tglPengamatan: (document.getElementById('tanahTgl').value || ''),
+          umurTanaman: (document.getElementById('tanahUmur').value || 'Profil Tanah'),
+          percobaan: (document.getElementById('tanahPercobaan').value || ''),
+          groups: tanahGroups,
+          updatedAt: new Date().toISOString()
+        };
+
+        if (!hasMeaningfulDraftData(draftObj)) {
+          localStorage.removeItem(DRAFT_TANAH_KEY);
+          return false;
+        }
+        try {
+          localStorage.setItem(DRAFT_TANAH_KEY, JSON.stringify(draftObj));
+          return true;
+        } catch (err) {
+          console.warn('Gagal menyimpan draft profil tanah:', err);
+          return false;
+        }
+      }
+
+      function scheduleAutoDraftSave() {
+        if (draftTimer) clearTimeout(draftTimer);
+        draftTimer = setTimeout(() => {
+          writeDraftToStorage();
+        }, 250);
+      }
+
+      function loadDraftFromStorage() {
+        try {
+          const raw = localStorage.getItem(DRAFT_TANAH_KEY);
+          if (!raw) return false;
+          const d = JSON.parse(raw);
+          if (!d || typeof d !== 'object') return false;
+
+          document.getElementById('tanahLokasi').value = d.lokasi || '';
+          if (d.tglPengamatan) document.getElementById('tanahTgl').value = d.tglPengamatan;
+          document.getElementById('tanahUmur').value = d.umurTanaman || 'Profil Tanah';
+          document.getElementById('tanahPercobaan').value = d.percobaan || '';
+
+          if (Array.isArray(d.groups) && d.groups.length > 0) {
+            tanahGroups = d.groups.map(g => ({
+              plot: g.plot || '',
+              galian: g.galian || '',
+              foto: g.foto || null,
+              layers: Array.isArray(g.layers) && g.layers.length > 0
+                ? g.layers.map((l, idx) => ({
+                    lapisan: l.lapisan || String(idx + 1),
+                    kedalaman: l.kedalaman || '',
+                    keterangan: l.keterangan || ''
+                  }))
+                : [
+                    { lapisan: '1', kedalaman: '', keterangan: '' },
+                    { lapisan: '2', kedalaman: '', keterangan: '' },
+                    { lapisan: '3', kedalaman: '', keterangan: '' }
+                  ]
+            }));
+          }
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function renderSheetTable() {
+        const tbody = document.getElementById('tanahSheetBody');
+        if (!tbody) return;
+
+        let html = '';
+        tanahGroups.forEach((grp, gIdx) => {
+          const layers = (Array.isArray(grp.layers) && grp.layers.length > 0)
+            ? grp.layers
+            : [{ lapisan: '1', kedalaman: '', keterangan: '' }];
+          const span = layers.length;
+          const foto = grp.foto;
+
+          const docContent = foto
+            ? `
+              <div class="doc-upload-box">
+                <img src="${foto.dataUrl}" alt="Foto ${gIdx + 1}" class="doc-thumb-img" onclick="lihatTanahFoto(${gIdx})">
+                <div class="btn-row-group">
+                  <button type="button" class="btn btn-outline-dark btn-sm" onclick="lihatTanahFoto(${gIdx})">
+                    Lihat Foto
+                  </button>
+                  <label class="btn btn-primary btn-sm">
+                    Ganti
+                    <input type="file" accept="image/*" class="hidden-input" onchange="handleTanahFoto(${gIdx}, this)">
+                  </label>
+                  <button type="button" class="btn btn-outline-danger btn-sm" onclick="hapusTanahFoto(${gIdx})">
+                    Hapus
+                  </button>
+                </div>
+              </div>
+            `
+            : `
+              <div class="doc-upload-box">
+                <label class="btn btn-outline-primary btn-sm">
+                  Pilih dari Galeri
+                  <input type="file" accept="image/*" class="hidden-input" onchange="handleTanahFoto(${gIdx}, this)">
+                </label>
+                <span class="text-muted" style="font-size: 11px;">Blok / Galian #${gIdx + 1}</span>
+              </div>
+            `;
+
+          layers.forEach((lyr, lIdx) => {
+            const isFirst = lIdx === 0;
+            const isLast = lIdx === span - 1;
+            html += `<tr data-group-idx="${gIdx}" data-layer-idx="${lIdx}" class="${isLast ? 'group-end' : ''}">`;
+
+            if (isFirst) {
+              html += `
+                <td rowspan="${span}" class="text-center">
+                  <input type="text" class="sheet-cell-input text-center fw-bold tanah-plot-input" value="${escapeAttr(grp.plot || '')}" placeholder="Plot">
+                </td>
+                <td rowspan="${span}" class="text-center">
+                  <input type="text" class="sheet-cell-input text-center fw-bold tanah-galian-input" value="${escapeAttr(grp.galian || '')}" placeholder="Galian">
+                </td>
+              `;
+            }
+
+            html += `
+              <td class="text-center">
+                <input type="text" class="sheet-cell-input text-center tanah-lapisan-input" value="${escapeAttr(lyr.lapisan || String(lIdx + 1))}">
+              </td>
+              <td>
+                <input type="number" step="0.1" class="sheet-cell-input text-center tanah-kedalaman-input" value="${escapeAttr(lyr.kedalaman || '')}" placeholder="cm">
+              </td>
+              <td>
+                <input type="text" class="sheet-cell-input fst-italic tanah-ket-input" value="${escapeAttr(lyr.keterangan || '')}" placeholder="Keterangan...">
+              </td>
+            `;
+
+            if (isFirst) {
+              html += `<td rowspan="${span}">${docContent}</td>`;
+            }
+
+            html += `</tr>`;
+          });
+        });
+
+        tbody.innerHTML = html;
+      }
+
+      window.addTanahGroupRow = function() {
+        snapshotCurrentGroups();
+        tanahGroups.push({
+          plot: '',
+          galian: '',
+          foto: null,
+          layers: [
+            { lapisan: '1', kedalaman: '', keterangan: '' },
+            { lapisan: '2', kedalaman: '', keterangan: '' },
+            { lapisan: '3', kedalaman: '', keterangan: '' }
+          ]
+        });
+        renderSheetTable();
+        scheduleAutoDraftSave();
+      };
+
+      function compressFotoFile(file, maxWidth, quality) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('Gagal membaca file foto'));
+          reader.onload = function(ev) {
+            const img = new Image();
+            img.onerror = () => reject(new Error('File foto tidak valid'));
+            img.onload = function() {
+              let w = img.width;
+              let h = img.height;
+              if (w > maxWidth) {
+                h = Math.round((h * maxWidth) / w);
+                w = maxWidth;
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+
+              const mime = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+              const dataUrl = canvas.toDataURL(mime, quality);
+              resolve({
+                dataUrl: dataUrl,
+                base64: (dataUrl.split(',')[1] || ''),
+                mimeType: mime,
+                name: file.name || ('dokumentasi_tanah_' + Date.now() + '.jpg')
+              });
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      window.handleTanahFoto = async function(groupIdx, inputEl) {
+        const file = inputEl && inputEl.files && inputEl.files[0];
+        if (!file) return;
+        try {
+          snapshotCurrentGroups();
+          showToast('Menyiapkan & mengompres foto dokumentasi...', 'warn');
+          const compressed = await compressFotoFile(file, 1280, 0.78);
+          if (tanahGroups[groupIdx]) {
+            tanahGroups[groupIdx].foto = compressed;
+          }
+          renderSheetTable();
+          writeDraftToStorage();
+          showToast('Foto dokumentasi siap digunakan.', 'ok');
+        } catch (err) {
+          showToast('Gagal memproses foto: ' + (err && err.message ? err.message : err), 'err');
+        }
+      };
+
+      window.hapusTanahFoto = function(groupIdx) {
+        snapshotCurrentGroups();
+        if (tanahGroups[groupIdx]) {
+          tanahGroups[groupIdx].foto = null;
+        }
+        renderSheetTable();
+        scheduleAutoDraftSave();
+      };
+
+      window.lihatTanahFoto = function(groupIdx) {
+        snapshotCurrentGroups();
+        const grp = tanahGroups[groupIdx];
+        if (!grp || !grp.foto || !grp.foto.dataUrl) return;
+
+        const modal = document.getElementById('tanahPhotoPreviewModal');
+        const img = document.getElementById('tanahPhotoPreviewImg');
+        const title = document.getElementById('tanahPhotoPreviewTitle');
+        if (img) img.src = grp.foto.dataUrl;
+        if (title) {
+          const plotLabel = (grp.plot || '').trim() ? `Plot ${grp.plot.trim()}` : `Blok / Galian #${groupIdx + 1}`;
+          title.textContent = `Dokumentasi ${plotLabel}${grp.foto.name ? ' — ' + grp.foto.name : ''}`;
+        }
+        if (modal) modal.classList.add('show');
+      };
+
+      window.closeTanahFotoModal = function() {
+        const modal = document.getElementById('tanahPhotoPreviewModal');
+        const img = document.getElementById('tanahPhotoPreviewImg');
+        if (modal) modal.classList.remove('show');
+        if (img) img.src = '';
+      };
+
+      function getSharedQueue() {
+        try {
+          const arr = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]');
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveSharedQueue(list) {
+        localStorage.setItem(QUEUE_KEY, JSON.stringify(list));
+      }
+
+      function getTanahQueueItems() {
+        return getSharedQueue().filter(item => item && item.formType === 'profil_tanah');
+      }
+
+      function refreshQueueBanner() {
+        const items = getTanahQueueItems();
+        const banner = document.getElementById('tanahQueueBanner');
+        const countEl = document.getElementById('tanahQueueCount');
+        if (!banner || !countEl) return;
+        countEl.textContent = String(items.length);
+        banner.classList.toggle('show', items.length > 0);
+      }
+
+      function updateNetworkBadge() {
+        const badge = document.getElementById('tanahNetBadge');
+        if (!badge) return;
+        if (isSyncingQueue) {
+          badge.className = 'badge-net badge-syncing';
+          badge.textContent = '↻ Mengirim...';
+        } else if (navigator.onLine !== false) {
+          badge.className = 'badge-net badge-online';
+          badge.textContent = '● Online';
+        } else {
+          badge.className = 'badge-net badge-offline';
+          badge.textContent = '○ Offline';
+        }
+      }
+
+      function collectTanahPayload() {
+        snapshotCurrentGroups();
+        const lokasi = (document.getElementById('tanahLokasi').value || '').trim();
+        const tglPengamatan = (document.getElementById('tanahTgl').value || '').trim();
+        const umurTanaman = (document.getElementById('tanahUmur').value || '').trim();
+        const percobaan = (document.getElementById('tanahPercobaan').value || '').trim();
+
+        const rows = [];
+        tanahGroups.forEach((grp, gIdx) => {
+          const foto = grp.foto;
+          (grp.layers || []).forEach((lyr, lIdx) => {
+            const hasVal = Boolean(
+              (lyr.kedalaman && String(lyr.kedalaman).trim()) ||
+              (lyr.keterangan && String(lyr.keterangan).trim()) ||
+              (lIdx === 0 && ((grp.plot && grp.plot.trim()) || (grp.galian && grp.galian.trim()) || foto))
+            );
+            if (!hasVal) return;
+
+            rows.push({
+              noBlok: gIdx + 1,
+              plot: lIdx === 0 ? (grp.plot || '').trim() : '',
+              galian: lIdx === 0 ? (grp.galian || '').trim() : '',
+              lapisan: (lyr.lapisan || String(lIdx + 1)).trim(),
+              kedalamanCm: (lyr.kedalaman || '').toString().trim(),
+              keterangan: (lyr.keterangan || '').trim(),
+              fotoBase64: (lIdx === 0 && foto) ? foto.base64 : '',
+              fotoDataUrl: (lIdx === 0 && foto) ? foto.dataUrl : '',
+              fotoMimeType: (lIdx === 0 && foto) ? foto.mimeType : '',
+              fotoNama: (lIdx === 0 && foto) ? foto.name : ''
+            });
+          });
+        });
+
+        return {
+          formType: 'profil_tanah',
+          lokasi: lokasi,
+          percobaan: percobaan,
+          tglPengamatan: tglPengamatan,
+          umurTanaman: umurTanaman,
+          rows: rows
+        };
+      }
+
+      async function pushToSharedQueue(payload) {
+        const queue = getSharedQueue();
+        const queueItem = {
+          queueId: 'Q-TANAH-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+          formType: 'profil_tanah',
+          payload: payload,
+          savedAt: new Date().toISOString()
+        };
+        queue.push(queueItem);
+        saveSharedQueue(queue);
+        refreshQueueBanner();
+        return queueItem;
+      }
+
+      window.saveTanahDraftOffline = function(showAlert) {
+        const ok = writeDraftToStorage();
+        if (!ok) {
+          if (showAlert) showToast('Isi data terlebih dahulu sebelum menyimpan draft.', 'warn');
+          return false;
+        }
+        if (showAlert) showToast('Draft & foto profil tanah tersimpan di perangkat.', 'ok');
+        return true;
+      };
+
+      async function postSingleQueueItem(queueItem) {
+        const response = await fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            formType: 'profil_tanah',
+            payload: queueItem.payload
+          })
+        });
+        const rawText = await response.text();
+        let parsed = null;
+        try {
+          parsed = JSON.parse(rawText);
+        } catch (e) {
+          throw new Error('Respons server bukan JSON valid');
+        }
+        if (!parsed || !parsed.success) {
+          throw new Error((parsed && parsed.message) || 'Server menolak data');
+        }
+        return parsed;
+      }
+
+      window.syncTanahOfflineQueue = async function() {
+        if (isSyncingQueue || navigator.onLine === false) return;
+        const tanahItems = getTanahQueueItems();
+        if (!tanahItems.length) return;
+
+        isSyncingQueue = true;
+        updateNetworkBadge();
+        const btn = document.getElementById('btnSyncTanahQueue');
+        if (btn) btn.disabled = true;
+
+        let sent = 0;
+        try {
+          for (const item of tanahItems) {
+            await postSingleQueueItem(item);
+            const updated = getSharedQueue().filter(q => q.queueId !== item.queueId);
+            saveSharedQueue(updated);
+            refreshQueueBanner();
+            sent++;
+          }
+          if (sent > 0) {
+            showToast(`Berhasil mengirim ${sent} data profil tanah dari antrean.`, 'ok');
+          }
+        } catch (err) {
+          showToast('Gagal kirim antrean: ' + (err && err.message ? err.message : err), 'err');
+        } finally {
+          isSyncingQueue = false;
+          if (btn) btn.disabled = false;
+          updateNetworkBadge();
+          refreshQueueBanner();
+        }
+      };
+
+      window.submitTanahForm = async function() {
+        const payload = collectTanahPayload();
+        if (!payload.lokasi || !payload.percobaan || !payload.tglPengamatan) {
+          return showToast('Lengkapi Lokasi, Tanggal, dan Pengama terlebih dahulu.', 'warn');
+        }
+        if (!payload.rows.length) {
+          return showToast('Isi minimal 1 baris data sebelum mengirim.', 'warn');
+        }
+
+        if (navigator.onLine === false) {
+          await pushToSharedQueue(payload);
+          localStorage.removeItem(DRAFT_TANAH_KEY);
+          resetTanahForm(false);
+          showToast('Tidak ada sinyal — Data & foto masuk antrean otomatis.', 'warn');
+          return;
+        }
+
+        const btn = document.getElementById('btnSubmitTanah');
+        if (btn) btn.disabled = true;
+        isSyncingQueue = true;
+        updateNetworkBadge();
+        showToast('Mengirim data profil tanah & foto ke server...', 'ok');
+
+        try {
+          const res = await postSingleQueueItem({ payload: payload });
+          localStorage.removeItem(DRAFT_TANAH_KEY);
+          resetTanahForm(false);
+          showToast('Data profil tanah berhasil dikirim! ID: ' + (res.submissionId || '-'), 'ok');
+        } catch (err) {
+          await pushToSharedQueue(payload);
+          localStorage.removeItem(DRAFT_TANAH_KEY);
+          resetTanahForm(false);
+          showToast('Kirim langsung gagal (' + (err.message || err) + '). Data disimpan ke antrean & akan dicoba ulang.', 'warn');
+        } finally {
+          isSyncingQueue = false;
+          if (btn) btn.disabled = false;
+          updateNetworkBadge();
+          refreshQueueBanner();
+        }
+      };
+
+      window.resetTanahForm = function(confirmFirst) {
+        if (confirmFirst && !confirm('Bersihkan semua isian form profil tanah?')) return;
+        document.getElementById('tanahLokasi').value = '';
+        document.getElementById('tanahPercobaan').value = '';
+        document.getElementById('tanahUmur').value = 'Profil Tanah';
+        tanahGroups = createDefaultGroups();
+        localStorage.removeItem(DRAFT_TANAH_KEY);
+        renderSheetTable();
+        hideToast();
+      };
+
+      function initPage() {
+        document.getElementById('tanahDocCode').textContent = tanahDocSettings.Doc;
+        document.getElementById('tanahDocRev').textContent = tanahDocSettings.Rev;
+        document.getElementById('tanahDocPage').textContent = tanahDocSettings.Page;
+        document.getElementById('tanahDocDate').textContent = tanahDocSettings.Date;
+
+        const tglEl = document.getElementById('tanahTgl');
+        if (tglEl && !tglEl.value) {
+          const now = new Date();
+          tglEl.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        }
+
+        tanahGroups = createDefaultGroups();
+        const restored = loadDraftFromStorage();
+        renderSheetTable();
+        if (restored) {
+          showToast('Draft profil tanah sebelumnya dipulihkan otomatis.', 'ok');
+        }
+
+        const paper = document.querySelector('.sheet-paper');
+        if (paper) {
+          paper.addEventListener('input', scheduleAutoDraftSave);
+          paper.addEventListener('change', scheduleAutoDraftSave);
+        }
+
+        updateNetworkBadge();
+        refreshQueueBanner();
+        if (navigator.onLine !== false && getTanahQueueItems().length > 0) {
+          syncTanahOfflineQueue();
+        }
+      }
+
+      window.addEventListener('online', () => {
+        updateNetworkBadge();
+        refreshQueueBanner();
+        syncTanahOfflineQueue();
+      });
+      window.addEventListener('offline', () => {
+        updateNetworkBadge();
+        refreshQueueBanner();
+      });
+
+      initPage();
+    })();
+  </script>
+</body>
+</html>
