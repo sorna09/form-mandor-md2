@@ -1003,6 +1003,77 @@
         refreshQueueBanner();
         return queueItem;
       }
+      const TANAH_IDB_NAME = 'ggp_md2_tanah_db_v1';
+      const TANAH_IDB_STORE = 'antrean_tanah';
+
+      function openTanahIdb() {
+        return new Promise((resolve, reject) => {
+          if (!('indexedDB' in window)) {
+            return reject(new Error('IndexedDB tidak didukung browser'));
+          }
+          const req = indexedDB.open(TANAH_IDB_NAME, 1);
+          req.onupgradeneeded = function(ev) {
+            const db = ev.target.result;
+            if (!db.objectStoreNames.contains(TANAH_IDB_STORE)) {
+              db.createObjectStore(TANAH_IDB_STORE, { keyPath: 'queueId' });
+            }
+          };
+          req.onsuccess = function(ev) { resolve(ev.target.result); };
+          req.onerror = function(ev) { reject(ev.target.error || new Error('Gagal membuka IndexedDB')); };
+        });
+      }
+
+      async function pushTanahQueueIdb(payload) {
+        const db = await openTanahIdb();
+        const item = {
+          queueId: 'IDB-TANAH-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+          formType: 'profil_tanah',
+          payload: payload,
+          savedAt: new Date().toISOString()
+        };
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(TANAH_IDB_STORE, 'readwrite');
+          tx.objectStore(TANAH_IDB_STORE).put(item);
+          tx.oncomplete = function() { resolve(item); };
+          tx.onerror = function(ev) { reject(ev.target.error || new Error('Gagal simpan ke IndexedDB')); };
+        });
+      }
+
+      async function getTanahQueueIdb() {
+        try {
+          const db = await openTanahIdb();
+          return await new Promise((resolve, reject) => {
+            const tx = db.transaction(TANAH_IDB_STORE, 'readonly');
+            const req = tx.objectStore(TANAH_IDB_STORE).getAll();
+            req.onsuccess = function() { resolve(Array.isArray(req.result) ? req.result : []); };
+            req.onerror = function(ev) { reject(ev.target.error); };
+          });
+        } catch (e) {
+          return [];
+        }
+      }
+
+      async function deleteTanahQueueIdb(queueId) {
+        const db = await openTanahIdb();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(TANAH_IDB_STORE, 'readwrite');
+          tx.objectStore(TANAH_IDB_STORE).delete(queueId);
+          tx.oncomplete = function() { resolve(true); };
+          tx.onerror = function(ev) { reject(ev.target.error); };
+        });
+      }
+
+      async function syncTanahIdbQueue() {
+        if (navigator.onLine === false) return 0;
+        const items = await getTanahQueueIdb();
+        let sent = 0;
+        for (const item of items) {
+          await postSingleQueueItem(item);
+          await deleteTanahQueueIdb(item.queueId);
+          sent++;
+        }
+        return sent;
+      }
 
       window.saveTanahDraftOffline = function(showAlert) {
         const ok = writeDraftToStorage();
@@ -1056,6 +1127,8 @@
             refreshQueueBanner();
             sent++;
           }
+          const sentIdb = await syncTanahIdbQueue();
+          sent += sentIdb;
           if (sent > 0) {
             showToast(`Berhasil mengirim ${sent} data profil tanah dari antrean.`, 'ok');
           }
@@ -1105,7 +1178,14 @@
             resetTanahForm(false);
             showToast('Kirim langsung gagal (' + (err.message || err) + '). Data disimpan di lokal & menunggu sinyal online.', 'warn');
           } catch (queueErr) {
-            showToast('Gagal menyimpan ke lokal: ' + (queueErr && queueErr.message ? queueErr.message : queueErr), 'err');
+            try {
+              await pushTanahQueueIdb(payload);
+              localStorage.removeItem(DRAFT_TANAH_KEY);
+              resetTanahForm(false);
+              showToast('Data disimpan di penyimpanan lokal (IndexedDB) — menunggu sinyal online.', 'warn');
+            } catch (idbErr) {
+              showToast('Gagal menyimpan ke lokal: ' + (idbErr && idbErr.message ? idbErr.message : idbErr), 'err');
+            }
           }
         } finally {
           isSyncingQueue = false;
